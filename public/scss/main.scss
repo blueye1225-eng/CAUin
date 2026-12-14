@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 $brand-navy: #102b50;
 $brand-blue: #005bac;
 $point-red: #e60012;
@@ -15,6 +17,8 @@ $font-latin: Roboto, sans-serif;
 $font-display: "DM Sans", sans-serif;
 $content-width: 128rem;
 $side-gutter: 8rem;
+
+@import "home-news";
 
 html {
   font-size: 62.5%; // 1rem = 10px
@@ -211,65 +215,111 @@ button {
   }
 }
 
-.home-news {
-  min-height: 84rem;
-
-  &__content {
-    display: grid;
-    grid-template-columns: 1.42fr 1fr;
-    gap: 4rem;
-  }
-
-  &__visual {
-    min-height: 49.2rem;
-    margin: 0;
-    background: $background-light-blue;
-  }
-
-  &__story {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0;
-
-    h3 {
-      margin: 0 0 2rem;
-      font-size: 3.6rem;
-      line-height: 1.36;
-      letter-spacing: -0.126rem;
-    }
-
-    p {
-      color: $text-secondary;
-      font-size: 1.7rem;
-      line-height: 1.75;
-    }
-  }
-}
-
 .carousel {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
 
+  &__pagination {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  &__indicators {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      width: 0.6rem;
+      height: 0.6rem;
+      background: $text-secondary;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &.is-active {
+        width: 1.2rem;
+        height: 1.2rem;
+        border: 2px solid $point-red;
+        background: transparent;
+      }
+    }
+  }
+
   &__status {
     font: 500 1.5rem/1 $font-latin;
+    color: $text-secondary;
+
+    span {
+      font-weight: 700;
+      color: $text-primary;
+    }
   }
 
   &__controls {
     display: flex;
 
-    button {
+    button,
+    .carousel__btn {
       width: 4.8rem;
       height: 4.8rem;
+      display: grid;
+      place-items: center;
       border: 1px solid $line-muted;
       background: transparent;
+      color: $text-primary;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1.6rem;
+        height: 1.6rem;
+        background-color: currentColor;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $brand-blue;
+        border-color: $brand-blue;
+      }
     }
 
-    button + button {
+    button + button,
+    .carousel__btn + .carousel__btn {
       border-left: 0;
     }
+  }
+
+  &__btn--prev::before {
+    -webkit-mask-image: url("/img/prev_icon.svg");
+    mask-image: url("/img/prev_icon.svg");
+  }
+
+  &__btn--next::before {
+    -webkit-mask-image: url("/img/next_icon.svg");
+    mask-image: url("/img/next_icon.svg");
+  }
+
+  &__btn--toggle::before {
+    -webkit-mask-image: url("/img/play_icon.svg");
+    mask-image: url("/img/play_icon.svg");
+  }
+
+  &__btn--toggle.is-playing::before {
+    -webkit-mask-image: url("/img/pause_icon.svg");
+    mask-image: url("/img/pause_icon.svg");
   }
 
   &__progress {
@@ -377,21 +427,33 @@ button {
   min-height: 82.7rem;
   color: $background-white;
   background: $brand-navy;
+  overflow: hidden;
 
-  .home-section__heading h2 {
-    color: inherit;
+  .home-section__heading {
+    h2 {
+      color: inherit;
+    }
+
+    .more-link span {
+      border-color: rgba(255, 255, 255, 0.7);
+    }
   }
 
   &__content {
     display: grid;
     grid-template-columns: 48rem minmax(0, 1fr);
     gap: 6.4rem;
+    align-items: stretch;
   }
 
   &__story {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+    background: $brand-navy;
 
     h3 {
       margin: 0 0 2.4rem;
@@ -408,16 +470,110 @@ button {
 
     article > a {
       display: inline-flex;
+      align-items: center;
       gap: 1rem;
-      margin-top: 2rem;
+      margin-top: 2.8rem;
       font-weight: 700;
     }
   }
 
+  &__visual-wrap {
+    min-width: 0;
+    margin-right: calc(-1 * max(calc((100vw - #{$content-width}) / 2), #{$side-gutter}));
+  }
+
+  .research-visual-slider {
+    .slick-list {
+      overflow: visible;
+    }
+
+    .slick-slide {
+      margin-right: 3.2rem;
+      opacity: 0.45;
+      transition: opacity 0.35s ease;
+
+      &.slick-current {
+        opacity: 1;
+      }
+    }
+  }
+
   &__visual {
-    min-height: 48rem;
+    width: 73.6rem;
+    height: 48rem;
     margin: 0;
     background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .carousel {
+    margin-top: 4rem;
+
+    &__indicators li {
+      background: rgba(201, 216, 232, 0.45);
+
+      &.is-active {
+        border-color: $background-white;
+        background: transparent;
+      }
+    }
+
+    &__status {
+      color: $text-on-navy;
+
+      span {
+        color: $background-white;
+      }
+    }
+
+    &__controls {
+      button,
+      .carousel__btn {
+        color: $background-white;
+        border-color: rgba(255, 255, 255, 0.35);
+
+        &:hover,
+        &:focus-visible {
+          color: $footer-link-highlight;
+          border-color: $footer-link-highlight;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-research {
+    min-height: auto;
+
+    &__content {
+      grid-template-columns: 1fr;
+      gap: 3.2rem;
+    }
+
+    &__story h3 {
+      font-size: 2.4rem;
+    }
+
+    &__visual-wrap {
+      margin-right: -2.4rem;
+    }
+
+    &__visual {
+      width: calc(100vw - 6.4rem);
+      height: 30rem;
+    }
+
+    .research-visual-slider .slick-slide {
+      margin-right: 1.6rem;
+    }
   }
 }
 
@@ -541,7 +697,7 @@ button {
 
   .home-section__heading {
     position: relative;
-    margin-bottom:0;
+    margin-bottom: 0;
     border-bottom: 2px solid $brand-blue;
   }
 
@@ -797,20 +953,9 @@ button {
     }
   }
 
-  .home-news__content,
   .home-research__content,
   .home-notice {
     grid-template-columns: 1fr;
-  }
-
-  .home-news__visual {
-    min-height: 36rem;
-
-    & > img {
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover;
-    }
   }
 
   .home-notice__panel,
