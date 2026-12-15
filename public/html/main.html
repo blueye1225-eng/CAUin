@@ -174,150 +174,236 @@
     </section>
 
   <section class="home-research home-section" aria-labelledby="research-title">
+  <div class="home-section__inner">
+    <header class="home-section__heading">
+      <h2 id="research-title">Research</h2>
+      <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
+    </header>
+
+    <div class="home-research__content">
+      <!-- 비주얼 슬라이더 -->
+      <div class="home-research__visual-wrap">
+        <div class="research-visual-slider">
+          <div class="home-research__visual-item">
+            <figure class="home-research__visual">
+              <img src="/img/research_visual.png" alt="전고체전지의 적층 구조를 표현한 그래픽">
+            </figure>
+          </div>
+          <div class="home-research__visual-item">
+            <figure class="home-research__visual">
+              <img src="/img/research_visual2.png" alt="당쇄 표적 금나노막대 광열면역치료 연구 그래픽">
+            </figure>
+          </div>
+          <div class="home-research__visual-item">
+            <figure class="home-research__visual">
+              <img src="/img/research_visual3.png" alt="세 번째 연구성과 그래픽">
+            </figure>
+          </div>
+          <div class="home-research__visual-item">
+            <figure class="home-research__visual">
+              <img src="/img/research_visual4.png" alt="네 번째 연구성과 그래픽">
+            </figure>
+          </div>
+        </div>
+      </div>
+      <!-- 스토리 슬라이더 -->
+      <div class="home-research__story">
+        <div class="research-story-slider">
+          <article class="home-research__story-slide">
+            <h3>에너지시스템공학부 문장혁 교수 연구팀, 상온 저가압 전고체전지 구동 기술 개발</h3>
+            <p>에너지시스템공학부 문장혁 교수와 한국기초과학지원연구원(KBSI) 이영주 박사가 참여한 공동연구팀이 상온과 낮은 외부 압력에서 안정적으로 작동하는 전고체 리튬금속전지 기술을 개발했다.</p>
+            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="home-research__story-slide">
+            <h3>류홍제 교수, 세계 최고 권위‘Proceedings of the IEEE’ 초청논문 게재</h3>
+            <p>전력전자 기술을 접목한 차세대 고전압 펄스 발생(Pulsed Power)분야의 연구 역량을 인정받아 초청 논문(Invited Paper)을 게재했다.</p>
+            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="home-research__story-slide">
+            <h3>약학대학 김은영 교수팀,국제공동연구로 FDA 소아신약개발·허가 유형별 규제성과 규명</h3>
+            <p>미국 FDA의 소아 가속승인 의약품을 개발·허가 양상에 따라 세 가지유형으로 분류하고, 유형별 임상 근거와 정식승인 전환의 차이를규명하였다.</p>
+            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="home-research__story-slide">
+            <h3>최종훈 교수 연구팀, 당쇄 표적금나노막대 탑재한 광열면역치료가능성 제시</h3>
+            <p>융합공학부 최종훈 교수 연구팀이 한양대학교 ERICA 양철수 교수연구팀과 함께 당쇄를 표적으로 하는 금나노막대 나노플랫폼을개발했다.</p>
+            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+
+      <!-- 캐러셀 컨트롤 (PC에서는 스토리 칼럼 하단에 배치, 모바일에서는 맨 아래로 배치) -->
+      <div class="carousel" role="group" aria-label="연구성과 슬라이드">
+        <div class="carousel__pagination">
+          <ul class="carousel__indicators" aria-hidden="true"></ul>
+          <div class="carousel__status"><span>01</span> / 01</div>
+        </div>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__btn carousel__btn--prev js-research-prev" aria-label="이전 연구성과"></button>
+          <button type="button" class="carousel__btn carousel__btn--toggle js-research-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+          <button type="button" class="carousel__btn carousel__btn--next js-research-next" aria-label="다음 연구성과"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="home-today home-section" aria-labelledby="today-title">
+    <div class="home-today__bg-deco" aria-hidden="true"></div>
+
     <div class="home-section__inner">
       <header class="home-section__heading">
-        <h2 id="research-title">Research</h2>
+        <h2 id="today-title">CAU Today</h2>
         <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
       </header>
 
-      <div class="home-research__content">
-        <!-- 왼쪽: 고정 폭 스토리 슬라이더 + 캐러셀 컨트롤 -->
-        <div class="home-research__story">
-          <div class="research-story-slider">
-            <article class="home-research__story-slide">
-              <h3>에너지시스템공학부 문장혁 교수 연구팀, 상온 저가압 전고체전지 구동 기술 개발</h3>
-              <p>에너지시스템공학부 문장혁 교수와 한국기초과학지원연구원(KBSI) 이영주 박사가 참여한 공동연구팀이 상온과 낮은 외부 압력에서 안정적으로 작동하는 전고체 리튬금속전지 기술을 개발했다.</p>
-              <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+      <div class="today-slider">
+        <!-- Slide 01 -->
+        <div class="today-slider__page">
+          <div class="today-grid">
+            <article class="today-card today-card--interview">
+              <a class="today-card__link" href="#">
+                <div class="today-card__media">
+                  <div class="today-card__image">
+                    <img src="/img/today_interview.jpg" alt="김나영 학생 인터뷰 썸네일">
+                  </div>
+                  <span class="today-card__frame" aria-hidden="true"></span>
+                  <span class="today-card__arrow" aria-hidden="true"></span>
+                </div>
+                <p class="today-card__category">Interview</p>
+                <h3>설화 속 새로운 시선을 AI 애니메이션으로 그리다. 김나영 (예술대학원 공연영상학과)</h3>
+              </a>
             </article>
 
-            <article class="home-research__story-slide">
-              <h3>류홍제 교수, 세계 최고 권위‘Proceedings of the IEEE’ 초청논문 게재</h3>
-              <p>전력전자 기술을 접목한 차세대 고전압 펄스 발생(Pulsed Power)분야의 연구 역량을 인정받아 초청 논문(Invited Paper)을 게재했다.</p>
-              <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+            <article class="today-card today-card--middle">
+              <a class="today-card__link" href="#">
+                <div class="today-card__media">
+                  <div class="today-card__image">
+                    <img src="/img/today_cau_news.jpg" alt="파워중앙인 VOL.54 미셸 강 기사 썸네일">
+                  </div>
+                  <span class="today-card__frame" aria-hidden="true"></span>
+                  <span class="today-card__arrow" aria-hidden="true"></span>
+                </div>
+                <p class="today-card__category">CAU News</p>
+                <h3>‘의와 참’을 품고, 조지아의 변화를 향해 영어영문학과 85학번 미셸 강 (Michelle Kang)</h3>
+              </a>
             </article>
 
-            <article class="home-research__story-slide">
-              <h3>약학대학 김은영 교수팀,국제공동연구로 FDA 소아신약개발·허가 유형별 규제성과 규명</h3>
-              <p>미국 FDA의 소아 가속승인 의약품을 개발·허가 양상에 따라 세 가지유형으로 분류하고, 유형별 임상 근거와 정식승인 전환의 차이를규명하였다.</p>
-              <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-            </article>
+            <div class="today-card today-card--split">
+              <article class="today-card__item">
+                <a class="today-card__link" href="#">
+                  <div class="today-card__media">
+                    <div class="today-card__image">
+                      <img src="/img/today_campus_news.jpg" alt="중앙대학교 캠퍼스 전경">
+                    </div>
+                    <span class="today-card__frame" aria-hidden="true"></span>
+                    <span class="today-card__arrow" aria-hidden="true"></span>
+                  </div>
+                  <p class="today-card__category">CAU News</p>
+                  <h3>미래교육원, 2026년 STEP 학습관리시스템(LMS) …</h3>
+                </a>
+              </article>
 
-            <article class="home-research__story-slide">
-              <h3>최종훈 교수 연구팀, 당쇄 표적금나노막대 탑재한 광열면역치료가능성 제시</h3>
-              <p>융합공학부 최종훈 교수 연구팀이 한양대학교 ERICA 양철수 교수연구팀과 함께 당쇄를 표적으로 하는 금나노막대 나노플랫폼을개발했다.</p>
-              <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
-
-          <div class="carousel" role="group" aria-label="연구성과 슬라이드">
-            <div class="carousel__pagination">
-              <ul class="carousel__indicators" aria-hidden="true"></ul>
-              <div class="carousel__status"><span>01</span> / 01</div>
-            </div>
-            <div class="carousel__controls">
-              <button type="button" class="carousel__btn carousel__btn--prev js-research-prev" aria-label="이전 연구성과"></button>
-              <button type="button" class="carousel__btn carousel__btn--toggle js-research-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-              <button type="button" class="carousel__btn carousel__btn--next js-research-next" aria-label="다음 연구성과"></button>
+              <article class="today-card__item today-card__item--youtube">
+                <a class="today-card__link" href="#">
+                  <div class="today-card__body">
+                    <p class="today-card__category">YouTube</p>
+                    <h3>[중앙사랑 35기 온라인 모집 설명회] 중앙을 피워낼 서른다섯 번째 중앙사랑을 찾습니다.</h3>
+                  </div>
+                  <div class="today-card__media today-card__media--thumb">
+                    <div class="today-card__thumb">
+                      <img src="/img/today_youtube_thumb.jpg" alt="중앙사랑 35기 온라인 모집 설명회 영상 썸네일">
+                      <span class="today-card__play" aria-hidden="true"></span>
+                    </div>
+                    <span class="today-card__frame" aria-hidden="true"></span>
+                    <span class="today-card__arrow" aria-hidden="true"></span>
+                  </div>
+                </a>
+              </article>
             </div>
           </div>
         </div>
 
-        <!-- 오른쪽: 화면 오른쪽 끝까지 이어지는 비주얼 슬라이더 -->
-        <div class="home-research__visual-wrap">
-          <div class="research-visual-slider">
-            <div class="home-research__visual-item">
-              <figure class="home-research__visual">
-                <img src="/img/research_visual.png" alt="전고체전지의 적층 구조를 표현한 그래픽">
-              </figure>
-            </div>
-            <div class="home-research__visual-item">
-              <figure class="home-research__visual">
-                <img src="/img/research_visual2.png" alt="두 번째 연구성과 그래픽">
-              </figure>
-            </div>
-            <div class="home-research__visual-item">
-              <figure class="home-research__visual">
-                <img src="/img/research_visual3.png" alt="세 번째 연구성과 그래픽">
-              </figure>
-            </div>
-            <div class="home-research__visual-item">
-              <figure class="home-research__visual">
-                <img src="/img/research_visual4.png" alt="네 번째 연구성과 그래픽">
-              </figure>
+        <!-- Slide 02 -->
+        <div class="today-slider__page">
+          <div class="today-grid">
+            <article class="today-card today-card--interview">
+              <a class="today-card__link" href="#">
+                <div class="today-card__media">
+                  <div class="today-card__image">
+                    <img src="/img/today_photo_news.jpg" alt="가을빛으로 물든 캠퍼스 전경">
+                  </div>
+                  <span class="today-card__frame" aria-hidden="true"></span>
+                  <span class="today-card__arrow" aria-hidden="true"></span>
+                </div>
+                <p class="today-card__category">Photo News</p>
+                <h3>가을빛으로 물든 캠퍼스</h3>
+              </a>
+            </article>
+
+            <article class="today-card today-card--middle">
+              <a class="today-card__link" href="#">
+                <div class="today-card__media">
+                  <div class="today-card__image">
+                    <img src="/img/today_hot_place.jpg" alt="파브리끄 상도 매장 전경">
+                  </div>
+                  <span class="today-card__frame" aria-hidden="true"></span>
+                  <span class="today-card__arrow" aria-hidden="true"></span>
+                </div>
+                <p class="today-card__category">Hot Place</p>
+                <h3>12월의 핫플레이스, 향과 온기를 만드는 곳 파브리끄 상도</h3>
+              </a>
+            </article>
+
+            <div class="today-card today-card--split">
+              <article class="today-card__item">
+                <a class="today-card__link" href="#">
+                  <div class="today-card__media">
+                    <div class="today-card__image">
+                      <img src="/img/today_cau_plus.jpg" alt="약학대학 동문회 골프대회 단체사진">
+                    </div>
+                    <span class="today-card__frame" aria-hidden="true"></span>
+                    <span class="today-card__arrow" aria-hidden="true"></span>
+                  </div>
+                  <p class="today-card__category">CAU Plus+</p>
+                  <h3>우리 대학 약학대학 동문회 골프대회 성료</h3>
+                </a>
+              </article>
+
+              <article class="today-card__item">
+                <a class="today-card__link" href="#">
+                  <div class="today-card__body">
+                    <p class="today-card__category">CAU News</p>
+                    <h3>체육대학·다빈치앵커사업단, ‘2026 다빈치 체육대학 앵커 JOB FESTIVAL’ 개최</h3>
+                  </div>
+                  <div class="today-card__media today-card__media--thumb">
+                    <div class="today-card__thumb">
+                      <img src="/img/today_job_festival.jpg" alt="다빈치 체육대학 앵커 JOB FESTIVAL 현장">
+                    </div>
+                    <span class="today-card__frame" aria-hidden="true"></span>
+                    <span class="today-card__arrow" aria-hidden="true"></span>
+                  </div>
+                </a>
+              </article>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="carousel" role="group" aria-label="CAU Today 슬라이드">
+        <div class="carousel__status"><span>01</span> / 02</div>
+        <div class="carousel__progress" aria-hidden="true"><span></span></div>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__btn carousel__btn--toggle js-today-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+          <button type="button" class="carousel__btn carousel__btn--prev js-today-prev" aria-label="이전 콘텐츠"></button>
+          <button type="button" class="carousel__btn carousel__btn--next js-today-next" aria-label="다음 콘텐츠"></button>
         </div>
       </div>
     </div>
   </section>
-
-    <section class="home-today home-section" aria-labelledby="today-title">
-      <div class="home-section__inner">
-        <header class="home-section__heading">
-          <h2 id="today-title">CAU Today</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
-        </header>
-
-        <div class="today-grid">
-          <article class="today-card today-card--interview">
-            <a class="today-card__link" href="#">
-              <div class="today-card__image">
-                <img src="/img/today_interview.jpg" alt="김나영 학생 인터뷰 썸네일">
-                <span class="today-card__arrow" aria-hidden="true">→</span>
-              </div>
-              <p class="today-card__category">Interview</p>
-              <h3>설화 속 새로운 시선을 AI 애니메이션으로 그리다. 김나영 (예술대학원 공연영상학과)</h3>
-            </a>
-          </article>
-
-          <article class="today-card today-card--middle">
-            <a class="today-card__link" href="#">
-              <div class="today-card__image">
-                <img src="/img/today_cau_news.jpg" alt="파워중앙인 VOL.54 미셸 강 기사 썸네일">
-                <span class="today-card__arrow" aria-hidden="true">→</span>
-              </div>
-              <p class="today-card__category">CAU News</p>
-              <h3>‘의와 참’을 품고, 조지아의 변화를 향해 영어영문학과 85학번 미셸 강 (Michelle Kang)</h3>
-            </a>
-          </article>
-
-          <div class="today-card today-card--split">
-            <article class="today-card__item">
-              <a class="today-card__link" href="#">
-                <div class="today-card__image">
-                  <img src="/img/today_campus_news.jpg" alt="중앙대학교 캠퍼스 전경">
-                  <span class="today-card__arrow" aria-hidden="true">→</span>
-                </div>
-                <p class="today-card__category">CAU News</p>
-                <h3>미래교육원, 2026년 STEP 학습관리시스템(LMS) …</h3>
-              </a>
-            </article>
-
-            <article class="today-card__item today-card__item--youtube">
-              <a class="today-card__link" href="#">
-                <div class="today-card__body">
-                  <p class="today-card__category">YouTube</p>
-                  <h3>[중앙사랑 35기 온라인 모집 설명회] 중앙을 피워낼 서른다섯 번째 중앙사랑을 찾습니다.</h3>
-                </div>
-                <div class="today-card__thumb">
-                  <img src="/img/today_youtube_thumb.jpg" alt="중앙사랑 35기 온라인 모집 설명회 영상 썸네일">
-                </div>
-              </a>
-            </article>
-          </div>
-        </div>
-
-        <div class="carousel" role="group" aria-label="CAU Today 슬라이드">
-          <div class="carousel__status"><span>01</span> / 02</div>
-          <div class="carousel__progress" aria-hidden="true"><span></span></div>
-          <div class="carousel__controls">
-            <button type="button" class="carousel__btn carousel__btn--toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-            <button type="button" class="carousel__btn carousel__btn--prev" aria-label="이전 콘텐츠"></button>
-            <button type="button" class="carousel__btn carousel__btn--next" aria-label="다음 콘텐츠"></button>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="home-service home-section" aria-labelledby="service-title">
       <div class="home-section__inner">
@@ -414,171 +500,6 @@
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-<script>
-  function initSectionSlider(options) {
-  var $section = $(options.section);
-  if (!$section.length) return;
-
-  var $slider = $section.find(options.slider);
-  var $syncSlider = options.syncSlider ? $section.find(options.syncSlider) : $();
-  if (!$slider.length || $slider.hasClass("slick-initialized")) return;
-
-  var $carousel = options.carousel
-    ? $section.find(options.carousel)
-    : $section.find(".carousel").first();
-  var $status = $carousel.find(".carousel__status");
-  var $indicators = $carousel.find(".carousel__indicators");
-  var $progressBar = $carousel.find(".carousel__progress span");
-  var $prevBtn = $carousel.find(options.prevBtn || ".carousel__btn--prev");
-  var $nextBtn = $carousel.find(options.nextBtn || ".carousel__btn--next");
-  var $toggleBtn = $carousel.find(options.toggleBtn || ".carousel__btn--toggle");
-
-  var autoplayEnabled = options.autoplay !== false;
-  var isPlaying = autoplayEnabled;
-  var totalSlides = 0;
-
-  function pad(num) {
-    return num < 10 ? "0" + num : String(num);
-  }
-
-  function renderIndicators(count) {
-    if (!$indicators.length) return;
-    var html = "";
-    for (var i = 0; i < count; i++) {
-      html += "<li" + (i === 0 ? ' class="is-active"' : "") + "></li>";
-    }
-    $indicators.html(html);
-  }
-
-  function updateUI(currentIndex) {
-    if (!totalSlides) return;
-
-    if ($status.length) {
-      $status.html("<span>" + pad(currentIndex + 1) + "</span> / " + pad(totalSlides));
-    }
-
-    if ($indicators.length) {
-      $indicators
-        .find("li")
-        .removeClass("is-active")
-        .eq(currentIndex)
-        .addClass("is-active");
-    }
-
-    if ($progressBar.length) {
-      var percent = ((currentIndex + 1) / totalSlides) * 100;
-      $progressBar.css("width", percent + "%");
-    }
-  }
-
-  function syncToggle() {
-    if (!$toggleBtn.length) return;
-    $toggleBtn
-      .toggleClass("is-playing", isPlaying)
-      .attr("aria-pressed", String(isPlaying))
-      .attr("aria-label", isPlaying ? "자동 재생 일시정지" : "자동 재생 시작");
-  }
-
-  $slider.on("init.sectionSlider", function (event, slick) {
-    totalSlides = slick.slideCount;
-    renderIndicators(totalSlides);
-    updateUI(slick.currentSlide || 0);
-  });
-
-  $slider.on("afterChange.sectionSlider", function (event, slick, currentSlide) {
-    totalSlides = slick.slideCount;
-    updateUI(currentSlide);
-  });
-
-  // 보조 슬라이더(asNavFor)가 있는 경우 먼저 초기화 (예: home-research 왼쪽 텍스트)
-  if ($syncSlider.length && !$syncSlider.hasClass("slick-initialized")) {
-    var syncSettings = $.extend(
-      {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: false,
-        dots: false,
-        fade: true,
-        asNavFor: $slider
-      },
-      options.syncSlickOptions || {}
-    );
-    $syncSlider.slick(syncSettings);
-  }
-
-  // 메인 슬라이더 옵션 병합
-  var mainSettings = $.extend(
-    {
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      arrows: false,
-      dots: false,
-      infinite: true,
-      autoplay: autoplayEnabled,
-      autoplaySpeed: options.autoplaySpeed || 4000,
-      pauseOnHover: false,
-      pauseOnFocus: false,
-      adaptiveHeight: false
-    },
-    $syncSlider.length ? { asNavFor: $syncSlider } : {},
-    options.slickOptions || {}
-  );
-
-  $slider.slick(mainSettings);
-  syncToggle();
-
-  $prevBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
-    $slider.slick("slickPrev");
-  });
-
-  $nextBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
-    $slider.slick("slickNext");
-  });
-
-  $indicators.off("click.sectionSlider").on("click.sectionSlider", "li", function () {
-    $slider.slick("slickGoTo", $(this).index());
-  });
-
-  $toggleBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
-    if (isPlaying) {
-      $slider.slick("slickPause");
-      isPlaying = false;
-    } else {
-      $slider.slick("slickPlay");
-      isPlaying = true;
-    }
-    syncToggle();
-  });
-}
-
-$(function () {
-  // 1. CAU News (단일 슬라이더)
-  initSectionSlider({
-    section: ".home-news",
-    slider: ".news-slider",
-    prevBtn: ".js-news-prev",
-    nextBtn: ".js-news-next",
-    toggleBtn: ".js-news-toggle",
-    autoplay: true,
-    slickOptions: {
-      adaptiveHeight: true
-    }
-  });
-
-  // 2. Research (우측 블리드 비주얼 + 좌측 스토리 동기화)
-  initSectionSlider({
-    section: ".home-research",
-    slider: ".research-visual-slider",
-    syncSlider: ".research-story-slider",
-    prevBtn: ".js-research-prev",
-    nextBtn: ".js-research-next",
-    toggleBtn: ".js-research-toggle",
-    autoplay: true,
-    slickOptions: {
-      variableWidth: true
-    }
-  });
-});
-</script>
+<script src="/public/js/main.js"></script>
 </body>
 </html>

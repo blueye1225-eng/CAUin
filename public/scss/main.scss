@@ -427,7 +427,7 @@ button {
   min-height: 82.7rem;
   color: $background-white;
   background: $brand-navy;
-  overflow: hidden;
+  overflow-x: clip;
 
   .home-section__heading {
     h2 {
@@ -442,30 +442,51 @@ button {
   &__content {
     display: grid;
     grid-template-columns: 48rem minmax(0, 1fr);
-    gap: 6.4rem;
-    align-items: stretch;
+    grid-template-rows: auto 1fr;
+    column-gap: 6.4rem;
+    align-items: start;
   }
 
   &__story {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    grid-column: 1;
+    grid-row: 1;
+    width:100%;
     min-width: 0;
     position: relative;
     z-index: 2;
     background: $brand-navy;
+    overflow:hidden;
+
+    
+    .research-story-slider,
+    .slick-list{
+      width: 100%;
+      overflow: hidden;
+    }
 
     h3 {
       margin: 0 0 2.4rem;
       font-size: 3.4rem;
       line-height: 1.4;
       letter-spacing: -0.119rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
     }
 
     p {
       color: $text-on-navy;
       font-size: 1.7rem;
       line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
     }
 
     article > a {
@@ -478,13 +499,16 @@ button {
   }
 
   &__visual-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     min-width: 0;
-    margin-right: calc(-1 * max(calc((100vw - #{$content-width}) / 2), #{$side-gutter}));
+    overflow: hidden;
+    width: calc(100% + max(calc((100vw - #{$content-width}) / 2), #{$side-gutter}));
   }
 
   .research-visual-slider {
     .slick-list {
-      overflow: visible;
+      overflow: hidden;
     }
 
     .slick-slide {
@@ -514,7 +538,18 @@ button {
   }
 
   .carousel {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
     margin-top: 4rem;
+
+    &__pagination {
+      order: 1;
+    }
+
+    &__controls {
+      order: 2;
+    }
 
     &__indicators li {
       background: rgba(201, 216, 232, 0.45);
@@ -554,21 +589,33 @@ button {
     min-height: auto;
 
     &__content {
-      grid-template-columns: 1fr;
-      gap: 3.2rem;
-    }
-
-    &__story h3 {
-      font-size: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
     &__visual-wrap {
-      margin-right: -2.4rem;
+      width: calc(100% + 2.4rem);
+      overflow: hidden;
+    }
+
+    &__story {
+      width: 100%;
+      margin-top: 3.2rem;
+
+      h3 {
+        font-size: 2.4rem;
+      }
+    }
+
+    .carousel {
+      width: 100%;
+      margin-top: 3.2rem;
     }
 
     &__visual {
       width: calc(100vw - 6.4rem);
-      height: 30rem;
+      height: 24rem;
     }
 
     .research-visual-slider .slick-slide {
@@ -579,17 +626,147 @@ button {
 
 .home-today {
   position: relative;
+  overflow: hidden;
+
+  &__bg-deco {
+    position: absolute;
+    top: 4rem;
+    left: 50%;
+    transform: translateX(-34%);
+    width: 44rem;
+    height: 44rem;
+    border: 2.2rem solid rgba($brand-blue, 0.08);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .home-section__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .today-slider {
+    padding-top: 2rem;
+    margin-top: -2rem;
+
+    .slick-list {
+      overflow: hidden;
+      padding-top: 2rem;
+      margin-top: -2rem;
+    }
+
+    .slick-track {
+      display: flex;
+    }
+
+    // 1번째와 2번째 슬라이드 간격 24px (2.4rem)
+    .slick-slide {
+      margin-right: 2.4rem;
+    }
+  }
+
+  .today-slider__page,
+  .today-mobile-slide {
+    flex: 0 0 auto;
+  }
+
+  .today-slider__page {
+    width: 100%;
+  }
 
   .today-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.78fr) minmax(0, 1.25fr);
-    gap: 2.4rem;
+    gap: 2.8rem;
     align-items: start;
+  }
+
+  .carousel {
+    margin-top: 4.8rem;
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+
+    &__status {
+      flex: 0 0 auto;
+      font-size: 1.6rem;
+      color: rgba($brand-blue, 0.55);
+
+      span {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: $brand-blue;
+      }
+    }
+
+    &__progress {
+      flex: 1 1 auto;
+      height: 0.2rem;
+      background: rgba($brand-blue, 0.15);
+      position: relative;
+      overflow: hidden;
+
+      span {
+        display: block;
+        width: 50%;
+        height: 100%;
+        background: $brand-blue;
+        transition: width 0.35s ease;
+      }
+    }
+
+    &__controls {
+      flex: 0 0 auto;
+    }
   }
 }
 
 .today-card {
   min-width: 0;
+
+  // Hover 시 노출될 파란 프레임 & 우하단 화살표 (기본은 opacity: 0)
+  &__frame {
+    position: absolute;
+    top: -1.6rem;
+    right: -1.6rem;
+    width: 8.8rem;
+    height: 8.8rem;
+    border: 0.5rem solid $brand-blue;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 4.4rem;
+    height: 4.4rem;
+    background-color: $brand-blue;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(0.6rem);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: $background-white;
+      mask: url("/img/arrow_right.svg") no-repeat center / 1.8rem 1.8rem;
+      -webkit-mask: url("/img/arrow_right.svg") no-repeat center / 1.8rem 1.8rem;
+    }
+  }
+
+  // YouTube 카테고리 외 카드에서는 재생 아이콘 미노출
+  &__play {
+    display: none;
+  }
 
   &__link {
     display: flex;
@@ -604,6 +781,16 @@ button {
         color: $brand-blue;
       }
 
+      .today-card__image > img,
+      .today-card__thumb > img {
+        transform: scale(1.03);
+      }
+
+      .today-card__frame {
+        opacity: 1;
+        transform: scale(1);
+      }
+
       .today-card__arrow {
         opacity: 1;
         transform: translate(0, 0);
@@ -611,25 +798,61 @@ button {
     }
   }
 
+  &__media {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.6rem;
+   // __frame이 이미지 모서리 바깥에 걸칠 수 있도록 overflow: hidden 제거
+  }
+
   &__image {
     position: relative;
     width: 100%;
     height: 22rem;
-    margin-bottom: 1.6rem;
     background: $background-light-blue;
     overflow: hidden;
 
     > img {
       display: block;
+      max-width: 100%;
+      max-height: 100%;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
+      transition: transform 0.35s ease;
     }
   }
 
-  &--interview .today-card__image {
-    height: 44rem;
+  &__category {
+    margin: 0 0 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $brand-blue;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    transition: color 0.2s ease;
+  }
+
+  &--interview {
+    .today-card__image {
+      height: 44rem;
+    }
+
+    h3 {
+      font-size: 2.2rem;
+      -webkit-line-clamp: 3;
+    }
   }
 
   &--middle {
@@ -648,44 +871,149 @@ button {
 
     .today-card__item {
       min-width: 0;
+
+      // 4번째 카드(우측 하단 가로형 아이템)는 카테고리와 무관하게 좌측 텍스트 + 우측 썸네일 그리드 유지
+      &:nth-child(2) .today-card__link {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 16rem;
+        align-items: center;
+        gap: 1.6rem;
+
+        h3 {
+          font-size: 1.6rem;
+          -webkit-line-clamp: 3;
+        }
+      }
     }
 
-    .today-card__item--youtube .today-card__link {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 15rem;
-      align-items: center;
-      gap: 1.6rem;
+    .today-card__media--thumb {
+      margin-bottom: 0;
+    }
 
-      h3 {
-        margin-bottom: 0;
-        font-size: 1.5rem;
-      }
-
-      &:hover,
-      &:focus-visible {
-        h3 {
-          color: $brand-blue;
-        }
-
-        .today-card__arrow {
-          opacity: 1;
-          transform: translate(0, 0);
-        }
-      }
+    .today-card__item--youtube .today-card__play {
+      display: flex;
     }
 
     .today-card__thumb {
       position: relative;
       width: 100%;
-      height: 9.6rem;
+      height: 10rem;
       overflow: hidden;
       background: $background-light-blue;
 
       > img {
         display: block;
+        max-width: 100%;
+        max-height: 100%;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: transform 0.35s ease;
+      }
+    }
+  }
+
+  &__play {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.6rem;
+    height: 3.6rem;
+    background: rgba($brand-navy, 0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+
+    &::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0.6rem 0 0.6rem 1rem;
+      border-color: transparent transparent transparent $background-white;
+      margin-left: 0.2rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-today {
+    &__bg-deco {
+      top: 2rem;
+      left: auto;
+      right: -2rem;
+      transform: none;
+      width: 22rem;
+      height: 22rem;
+      border-width: 1.4rem;
+    }
+
+    // 오른쪽 화면 끝까지 슬라이드 영역 확장 (왼쪽은 컨테이너 정렬 유지)
+    .today-slider {
+      width: calc(100% + 2.4rem);
+      overflow: hidden;
+
+      .slick-list {
+        overflow: hidden;
+      }
+
+      .slick-slide {
+        margin-right: 1.6rem;
+      }
+    }
+
+    .today-mobile-slide {
+      width: 24rem;
+      max-width: 24rem;
+    }
+
+    .today-mobile-card {
+      width: 100%;
+      max-width: 24rem;
+
+      .today-card__link {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 33rem;
+      }
+
+      .today-card__media {
+        flex: 0 0 18.6rem;
+        width: 100%;
+        height: 18.6rem;
+        margin-bottom: 1.4rem;
+        overflow: hidden;
+      }
+
+      .today-card__image,
+      .today-card__thumb {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        > img {
+          max-width: 100%;
+          max-height: 100%;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .today-card__body {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .today-card__category {
+        margin-bottom: 0.6rem;
+      }
+
+      h3 {
+        font-size: 1.8rem;
+        line-height: 1.4;
+        -webkit-line-clamp: 3;
       }
     }
   }

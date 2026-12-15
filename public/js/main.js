@@ -1,0 +1,318 @@
+(function (window, $) {
+  "use strict";
+
+  function pad(num) {
+    return num < 10 ? "0" + num : String(num);
+  }
+
+  function initSectionSlider(options) {
+    var $section = $(options.section);
+    if (!$section.length) return null;
+
+    var $slider = $section.find(options.slider);
+    var $syncSlider = options.syncSlider ? $section.find(options.syncSlider) : $();
+    if (!$slider.length || $slider.hasClass("slick-initialized")) return null;
+
+    var $carousel = options.carousel
+      ? $section.find(options.carousel)
+      : $section.find(".carousel").first();
+    var $status = $carousel.find(".carousel__status");
+    var $indicators = $carousel.find(".carousel__indicators");
+    var $progressBar = $carousel.find(".carousel__progress span");
+    var $prevBtn = $carousel.find(options.prevBtn || ".carousel__btn--prev");
+    var $nextBtn = $carousel.find(options.nextBtn || ".carousel__btn--next");
+    var $toggleBtn = $carousel.find(options.toggleBtn || ".carousel__btn--toggle");
+
+    var autoplayEnabled = options.autoplay !== false;
+    var autoplaySpeed = options.autoplaySpeed || 4000;
+    var startDelay = options.startDelay || 0;
+    var isPlaying = autoplayEnabled;
+    var totalSlides = 0;
+    var delayTimer = null;
+
+    function renderIndicators(count) {
+      if (!$indicators.length) return;
+      var html = "";
+      for (var i = 0; i < count; i++) {
+        html += "<li" + (i === 0 ? ' class="is-active"' : "") + "></li>";
+      }
+      $indicators.html(html);
+    }
+
+    function updateUI(currentIndex) {
+      if (!totalSlides) return;
+
+      if ($status.length) {
+        $status.html("<span>" + pad(currentIndex + 1) + "</span> / " + pad(totalSlides));
+      }
+
+      if ($indicators.length) {
+        $indicators
+          .find("li")
+          .removeClass("is-active")
+          .eq(currentIndex)
+          .addClass("is-active");
+      }
+
+      if ($progressBar.length) {
+        var percent = ((currentIndex + 1) / totalSlides) * 100;
+        $progressBar.css("width", percent + "%");
+      }
+    }
+
+    function syncToggle() {
+      if (!$toggleBtn.length) return;
+      $toggleBtn
+        .toggleClass("is-playing", isPlaying)
+        .attr("aria-pressed", String(isPlaying))
+        .attr("aria-label", isPlaying ? "자동 재생 일시정지" : "자동 재생 시작");
+    }
+
+    function playSlider() {
+      if (!autoplayEnabled || !$slider.hasClass("slick-initialized")) return;
+      $slider.slick("slickPlay");
+      isPlaying = true;
+      syncToggle();
+    }
+
+    function pauseSlider() {
+      if (!$slider.hasClass("slick-initialized")) return;
+      $slider.slick("slickPause");
+      isPlaying = false;
+      syncToggle();
+    }
+
+    // 기존 리스너 중복 방지 후 바인딩
+    $slider.off(".sectionSlider");
+
+    $slider.on("init.sectionSlider reInit.sectionSlider", function (event, slick) {
+      totalSlides = slick.slideCount;
+      renderIndicators(totalSlides);
+      updateUI(slick.currentSlide || 0);
+    });
+
+    $slider.on("afterChange.sectionSlider", function (event, slick, currentSlide) {
+      totalSlides = slick.slideCount;
+      updateUI(currentSlide);
+    });
+
+    // 보조 슬라이더(asNavFor)가 있는 경우 먼저 초기화 (예: Research 좌측 스토리)
+    if ($syncSlider.length && !$syncSlider.hasClass("slick-initialized")) {
+      var syncSettings = $.extend(
+        {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          dots: false,
+          fade: true,
+          asNavFor: $slider
+        },
+        options.syncSlickOptions || {}
+      );
+      $syncSlider.slick(syncSettings);
+    }
+
+    // 메인 슬라이더 초기화 (초기 딜레이 적용 시 autoplay false로 시작 후 타이머로 시작)
+    var mainSettings = $.extend(
+      {
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        dots: false,
+        infinite: true,
+        autoplay: autoplayEnabled && startDelay === 0,
+        autoplaySpeed: autoplaySpeed,
+        pauseOnHover: false,
+        pauseOnFocus: false,
+        adaptiveHeight: false
+      },
+      $syncSlider.length ? { asNavFor: $syncSlider } : {},
+      options.slickOptions || {}
+    );
+
+    $slider.slick(mainSettings);
+
+    if (autoplayEnabled && startDelay > 0) {
+      isPlaying = false;
+      syncToggle();
+      clearTimeout(delayTimer);
+      delayTimer = setTimeout(function () {
+        playSlider();
+      }, startDelay);
+    } else {
+      isPlaying = autoplayEnabled;
+      syncToggle();
+    }
+
+    $prevBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
+      $slider.slick("slickPrev");
+    });
+
+    $nextBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
+      $slider.slick("slickNext");
+    });
+
+    $indicators.off("click.sectionSlider").on("click.sectionSlider", "li", function () {
+      $slider.slick("slickGoTo", $(this).index());
+    });
+
+    $toggleBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
+      clearTimeout(delayTimer);
+      if (isPlaying) {
+        pauseSlider();
+      } else {
+        playSlider();
+      }
+    });
+
+    return {
+      $section: $section,
+      $slider: $slider,
+      $syncSlider: $syncSlider,
+      play: playSlider,
+      pause: pauseSlider,
+      destroy: function () {
+        clearTimeout(delayTimer);
+        $slider.off(".sectionSlider");
+        $prevBtn.off("click.sectionSlider");
+        $nextBtn.off("click.sectionSlider");
+        $indicators.off("click.sectionSlider");
+        $toggleBtn.off("click.sectionSlider");
+        if ($syncSlider.length && $syncSlider.hasClass("slick-initialized")) {
+          $syncSlider.slick("unslick");
+        }
+        if ($slider.hasClass("slick-initialized")) {
+          $slider.slick("unslick");
+        }
+      }
+    };
+  }
+
+  function initNewsSection() {
+    return initSectionSlider({
+      section: ".home-news",
+      slider: ".news-slider",
+      prevBtn: ".js-news-prev",
+      nextBtn: ".js-news-next",
+      toggleBtn: ".js-news-toggle",
+      autoplay: true,
+      startDelay: 0,
+      slickOptions: {
+        adaptiveHeight: true
+      }
+    });
+  }
+
+  function initResearchSection() {
+    return initSectionSlider({
+      section: ".home-research",
+      slider: ".research-visual-slider",
+      syncSlider: ".research-story-slider",
+      prevBtn: ".js-research-prev",
+      nextBtn: ".js-research-next",
+      toggleBtn: ".js-research-toggle",
+      autoplay: true,
+      startDelay: 900,
+      slickOptions: {
+        variableWidth: true
+      }
+    });
+  }
+
+  function initTodaySection() {
+    var $section = $(".home-today");
+    var $slider = $section.find(".today-slider");
+    if (!$slider.length) return null;
+
+    if (!$slider.data("pcHtml")) {
+      $slider.data("pcHtml", $slider.html());
+    }
+
+    var instance = null;
+
+    function buildAndMount() {
+      var isMobile = window.innerWidth <= 768;
+      var nextMode = isMobile ? "mobile" : "pc";
+      if ($slider.data("mode") === nextMode && $slider.hasClass("slick-initialized")) {
+        return;
+      }
+
+      if (instance && typeof instance.destroy === "function") {
+        instance.destroy();
+      } else if ($slider.hasClass("slick-initialized")) {
+        $slider.slick("unslick");
+      }
+
+      $slider.html($slider.data("pcHtml"));
+
+      if (isMobile) {
+        var $slides = $();
+        $slider
+          .find(".today-card--interview, .today-card--middle, .today-card__item")
+          .each(function () {
+            var $card = $(this).clone();
+            var $link = $card.find(".today-card__link");
+            var categoryText = $.trim($link.find(".today-card__category").text());
+            var $media = $link.find(".today-card__media").detach();
+
+            $media.find(".today-card__play").remove();
+            if (categoryText === "YouTube") {
+              var $imgWrap = $media.find(".today-card__image, .today-card__thumb").first();
+              if ($imgWrap.length) {
+                $imgWrap.append('<span class="today-card__play" aria-hidden="true"></span>');
+              }
+            }
+
+            $link.prepend($media);
+
+            $slides = $slides.add(
+              $('<div class="today-mobile-slide"></div>').append(
+                $('<article class="today-mobile-card"></article>').append($link)
+              )
+            );
+          });
+        $slider.empty().append($slides);
+      }
+
+      $slider.data("mode", nextMode);
+
+      instance = initSectionSlider({
+        section: ".home-today",
+        slider: ".today-slider",
+        prevBtn: ".js-today-prev",
+        nextBtn: ".js-today-next",
+        toggleBtn: ".js-today-toggle",
+        autoplay: true,
+        startDelay: 1800,
+        slickOptions: isMobile
+          ? {
+              variableWidth: true,
+              slidesToShow: 1,
+              slidesToScroll: 1
+            }
+          : {
+              slidesToShow: 1,
+              slidesToScroll: 1
+            }
+      });
+    }
+
+    buildAndMount();
+
+    var resizeTimer = null;
+    $(window)
+      .off("resize.cauTodaySlider")
+      .on("resize.cauTodaySlider", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildAndMount, 200);
+      });
+
+    return instance;
+  }
+
+  $(function () {
+    initNewsSection();
+    initResearchSection();
+    initTodaySection();
+  });
+})(window, window.jQuery);
