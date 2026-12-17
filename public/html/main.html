@@ -409,25 +409,101 @@
       <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="service-title">Service</h2>
-          <img class="home-service__mascot" src="/img/service_mascot.png" alt="중앙대학교 응원 캐릭터">
+          <img class="home-service__mascot" src="/img/service_mascot.png" alt="" aria-hidden="true">
         </header>
-        <ul class="service-grid">
-          <li><a href="#"><img src="/img/service_fund.svg" alt=""><span>발전기금</span></a></li>
-          <li><a href="#"><img src="/img/service_academic.svg" alt=""><span>학사정보</span></a></li>
-          <li><a href="#"><img src="/img/service_parent.svg" alt=""><span>학사정보(학부모용)</span></a></li>
-          <li><a href="#"><img src="/img/service_employment.svg" alt=""><span>취업정보</span></a></li>
-          <li><a href="#"><img src="/img/service_volunteer.svg" alt=""><span>사회봉사</span></a></li>
-          <li><a href="#"><img src="/img/service_community.svg" alt=""><span>중앙인 커뮤니티</span></a></li>
-          <li><a href="#"><img src="/img/service_vr.svg" alt=""><span>캠퍼스 VR 투어</span></a></li>
-          <li><a href="#"><img src="/img/service_eclass.svg" alt=""><span>E-Class</span></a></li>
-        </ul>
+
+        <div class="service-slider" role="region" aria-label="주요 서비스 목록">
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_fund.svg" alt="">
+              </span>
+              <span class="service-item__label">발전기금</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_academic.svg" alt="">
+              </span>
+              <span class="service-item__label">학사정보</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_parent.svg" alt="">
+              </span>
+              <span class="service-item__label">학사정보(학부모용)</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_career.svg" alt="">
+              </span>
+              <span class="service-item__label">취업정보</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_volunteer.svg" alt="">
+              </span>
+              <span class="service-item__label">사회봉사</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_community.svg" alt="">
+              </span>
+              <span class="service-item__label">중앙인 커뮤니티</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_vr.svg" alt="">
+              </span>
+              <span class="service-item__label">캠퍼스 VR 투어</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_eclass.svg" alt="">
+              </span>
+              <span class="service-item__label">E-Class</span>
+            </a>
+          </div>
+
+          <div class="service-item">
+            <a href="#">
+              <span class="service-item__icon" aria-hidden="true">
+                <img src="/img/service_eadvisor.svg" alt="">
+              </span>
+              <span class="service-item__label">E-Advisor</span>
+            </a>
+          </div>
+        </div>
 
         <div class="carousel" role="group" aria-label="Service 슬라이드">
-          <div class="carousel__status"><span>01</span> / 04</div>
+          <div class="carousel__pagination">
+            <ul class="carousel__indicators" aria-hidden="true"></ul>
+            <div class="carousel__status"><span>01</span> / 09</div>
+          </div>
           <div class="carousel__controls">
-            <button type="button" class="carousel__btn carousel__btn--prev" aria-label="이전 서비스"></button>
-            <button type="button" class="carousel__btn carousel__btn--toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-            <button type="button" class="carousel__btn carousel__btn--next" aria-label="다음 서비스"></button>
+            <button type="button" class="carousel__btn carousel__btn--prev js-service-prev" aria-label="이전 서비스"></button>
+            <button type="button" class="carousel__btn carousel__btn--toggle js-service-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+            <button type="button" class="carousel__btn carousel__btn--next js-service-next" aria-label="다음 서비스"></button>
           </div>
         </div>
       </div>
@@ -436,23 +512,67 @@
     <section class="home-overview" aria-labelledby="overview-title">
       <div class="home-section__inner">
         <h2 id="overview-title">Overview</h2>
-        <dl class="overview-grid">
-          <div><dt>신입생충원율(정원 내)<small>2026년 8월 11일 기준</small></dt><dd>99.5<small>%</small></dd></div>
-          <div><dt>취업률<small>2026년 1월 6일 기준</small></dt><dd>67.6<small>%</small></dd></div>
-          <div><dt>재학생충원율(정원 내)<small>2026년 11월 3일 기준</small></dt><dd>94.3<small>%</small></dd></div>
-          <div><dt>학생 1인당 교육비(재학생)<small>2025년 결산기준, 학부+대학원</small></dt><dd>1,967<small>만원</small></dd></div>
-        </dl>
-        <div class="carousel" role="group" aria-label="대학 주요 지표 슬라이드">
+
+        <div class="overview-slider" role="region" aria-label="대학 주요 지표 슬라이드">
+          <div class="overview-page">
+            <dl class="overview-stat">
+              <dt>신입생충원율(정원 내)<small>2026년 8월 11일 기준</small></dt>
+              <dd>99.5<small>%</small></dd>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>취업률<small>2026년 1월 6일 기준</small></dt>
+              <dd>67.6<small>%</small></dd>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>재학생충원율(정원 내)<small>2026년 11월 3일 기준</small></dt>
+              <dd>94.3<small>%</small></dt>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>학생 1인당 교육비(재학생)<small>2025년 결산기준, 학부+대학원</small></dt>
+              <dd>1,967<small>만원</small></dd>
+            </dl>
+          </div>
+
+          <div class="overview-page">
+            <dl class="overview-stat">
+              <dt>전임교원 확보율<small>2025년 결산기준, 학부+대학원</small></dt>
+              <dd>87.86<small>%</small></dd>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>학생 1인당 장학금<small>2024년 결산기준</small></dt>
+              <dd>3,401<small>만원</small></dd>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>장학금 수혜현황(재학생)<small>2024년 결산기준</small></dt>
+              <dd>1,738<small>만원</small></dd>
+            </dl>
+
+            <dl class="overview-stat">
+              <dt>1인당 연구비 수혜실적(교내)<small>전년도 결산기준</small></dt>
+              <dd>1,252<small>만원</small></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="carousel" role="group" aria-label="대학 주요 지표 슬라이드 제어">
           <div class="carousel__status"><span>01</span> / 02</div>
           <div class="carousel__progress" aria-hidden="true"><span></span></div>
           <div class="carousel__controls">
-            <button type="button" class="carousel__btn carousel__btn--toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-            <button type="button" class="carousel__btn carousel__btn--prev" aria-label="이전 지표"></button>
-            <button type="button" class="carousel__btn carousel__btn--next" aria-label="다음 지표"></button>
+            <button type="button" class="carousel__btn carousel__btn--toggle js-overview-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+            <button type="button" class="carousel__btn carousel__btn--prev js-overview-prev" aria-label="이전 지표"></button>
+            <button type="button" class="carousel__btn carousel__btn--next js-overview-next" aria-label="다음 지표"></button>
           </div>
         </div>
       </div>
     </section>
+
+
+
   </main>
 
   <footer class="site-footer">

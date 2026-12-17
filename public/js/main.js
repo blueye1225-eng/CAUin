@@ -310,9 +310,177 @@
     return instance;
   }
 
+  function initServiceSection() {
+    var $section = $(".home-service");
+    var $slider = $section.find(".service-slider");
+    if (!$slider.length) return null;
+
+    var $carousel = $section.find(".carousel").first();
+    var $prevBtn = $carousel.find(".js-service-prev");
+    var $nextBtn = $carousel.find(".js-service-next");
+    var $toggleBtn = $carousel.find(".js-service-toggle");
+    var $indicators = $carousel.find(".carousel__indicators");
+    var $controls = $prevBtn.add($nextBtn).add($toggleBtn);
+
+    function getMaxVisibleByWidth() {
+      var w = window.innerWidth;
+      if (w <= 360) return 2;
+      if (w <= 768) return 3;
+      if (w <= 1024) return 5;
+      return 7;
+    }
+
+    var instance = initSectionSlider({
+      section: ".home-service",
+      slider: ".service-slider",
+      prevBtn: ".js-service-prev",
+      nextBtn: ".js-service-next",
+      toggleBtn: ".js-service-toggle",
+      autoplay: true,
+      startDelay: 2700,
+      slickOptions: {
+        slidesToShow: 7,
+        slidesToScroll: 1,
+        centerMode: false,
+        infinite: true,
+        variableWidth: false,
+        mobileFirst: false,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 5,
+              slidesToScroll: 1,
+              centerMode: false
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 1,
+              centerMode: false
+            }
+          },
+          {
+            breakpoint: 360,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+              centerMode: false
+            }
+          }
+        ]
+      }
+    });
+
+    function updateSpotlight(currentSlide) {
+      if (!$slider.hasClass("slick-initialized")) return;
+      var slickObj = $slider.slick("getSlick");
+      if (!slickObj) return;
+
+      var visibleCount = slickObj.options.slidesToShow || getMaxVisibleByWidth();
+      var offset = visibleCount > 1 ? Math.floor((visibleCount - 1) / 2) : 0;
+      var activeIdx = typeof currentSlide === "number" ? currentSlide : slickObj.currentSlide || 0;
+      var targetSlideIndex = (activeIdx + offset) % slickObj.slideCount;
+
+      // Slick이 infinite 클론 슬라이드를 생성하므로 data-slick-index 기준으로 모두 동기화
+      var $allItems = $slider.find(".service-item");
+      $allItems.removeClass("is-spotlight");
+      $allItems.filter('[data-slick-index="' + targetSlideIndex + '"]').addClass("is-spotlight");
+    }
+
+    function syncCarouselAvailability(currentSlide) {
+      if (!$slider.hasClass("slick-initialized")) return;
+      var slickObj = $slider.slick("getSlick");
+      var totalCount = slickObj ? slickObj.slideCount : $slider.find(".service-item").length;
+      var maxVisible = getMaxVisibleByWidth();
+      var shouldSlide = totalCount > maxVisible;
+
+      if (!shouldSlide) {
+        if (instance && typeof instance.pause === "function") {
+          instance.pause();
+        } else {
+          $slider.slick("slickPause");
+        }
+        $controls
+          .addClass("is-disabled")
+          .attr("aria-disabled", "true")
+          .prop("disabled", true);
+        $indicators.addClass("is-disabled");
+      } else {
+        $controls
+          .removeClass("is-disabled")
+          .attr("aria-disabled", "false")
+          .prop("disabled", false);
+        $indicators.removeClass("is-disabled");
+      }
+
+      updateSpotlight(currentSlide);
+    }
+
+    $slider.off(".serviceGuard");
+    $slider.on("init.serviceGuard reInit.serviceGuard breakpoint.serviceGuard", function (e, slick) {
+      syncCarouselAvailability(slick ? slick.currentSlide : undefined);
+    });
+    $slider.on("afterChange.serviceGuard", function (e, slick, currentSlide) {
+      updateSpotlight(currentSlide);
+    });
+
+    syncCarouselAvailability();
+
+    $(window)
+      .off("resize.serviceGuard")
+      .on("resize.serviceGuard", function () {
+        syncCarouselAvailability();
+      });
+
+    return instance;
+  }
+
+  function initOverviewSection() {
+    var $section = $(".home-overview");
+    var $slider = $section.find(".overview-slider");
+    if (!$slider.length) return null;
+
+    var pageCount = $slider.find(".overview-page").length;
+    var hasMultiplePages = pageCount > 1;
+
+    var $carousel = $section.find(".carousel").first();
+    var $controls = $carousel.find(".js-overview-prev, .js-overview-next, .js-overview-toggle");
+
+    var instance = initSectionSlider({
+      section: ".home-overview",
+      slider: ".overview-slider",
+      prevBtn: ".js-overview-prev",
+      nextBtn: ".js-overview-next",
+      toggleBtn: ".js-overview-toggle",
+      autoplay: hasMultiplePages,
+      startDelay: 3200,
+      slickOptions: {
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        infinite: hasMultiplePages,
+        variableWidth: false
+      }
+    });
+
+    if (!hasMultiplePages) {
+      $controls
+        .addClass("is-disabled")
+        .attr("aria-disabled", "true")
+        .prop("disabled", true);
+    }
+
+    return instance;
+  }
+
+
   $(function () {
     initNewsSection();
     initResearchSection();
     initTodaySection();
+    initServiceSection();
+    initOverviewSection();
   });
 })(window, window.jQuery);
