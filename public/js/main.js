@@ -475,6 +475,68 @@
     return instance;
   }
 
+  //Calendar
+    function initCalendarSection() {
+    var $panel = $(".calendar-panel");
+    if (!$panel.length) return null;
+
+    var months = [
+      {
+        year: "2026",
+        month: "12",
+        label: "December",
+        items: [
+          { datetime: "2026-12-01", md: "12.<strong>01</strong>", range: "~ 2027.01.04", text: "2027년 1학기 전공개방모집 희망전공 신청 및 정정" },
+          { datetime: "2026-12-01", md: "12.<strong>01</strong>", range: "~ 12.28", text: "2026년 2학기 강의평가 실시" },
+          { datetime: "2026-12-02", md: "12.<strong>02</strong>", range: "~ 12.04", text: "2026년 동계 계절학기 수강료 납부(1차)" },
+          { datetime: "2026-12-09", md: "12.<strong>09</strong>", range: "~ 12.10", text: "2026년 동계 계절학기 수강료 납부(2차)" },
+          { datetime: "2026-12-15", md: "12.<strong>15</strong>", range: "~ 12.21", text: "2026년 2학기 기말시험(16주차)" },
+          { datetime: "2026-12-15", md: "12.<strong>15</strong>", range: "~ 12.28", text: "2026년 2학기 성적입력" },
+          { datetime: "2026-12-22", md: "12.<strong>22</strong>", range: "~ 2027.02.28", text: "2026년 겨울방학" }
+        ]
+      }
+    ];
+
+    var currentIdx = 0;
+    var $monthWrap = $panel.find(".calendar-panel__month");
+    var $list = $panel.find(".calendar-list");
+
+    function renderMonth(idx) {
+      var data = months[idx];
+      if (!data) return;
+
+      $monthWrap.html(
+        "<strong>" + data.month + "</strong>" +
+        '<span class="calendar-panel__month-meta"><span>' + data.label + "</span><span>" + data.year + "</span></span>"
+      );
+
+      var html = data.items.map(function (item) {
+        return (
+          "<li>" +
+            '<time datetime="' + item.datetime + '">' + item.md + "</time>" +
+            "<span>" + item.range + "</span>" +
+            "<p>" + item.text + "</p>" +
+          "</li>"
+        );
+      }).join("");
+
+      $list.html(html).scrollTop(0);
+    }
+
+    $panel.off("click.calendarNav");
+    $panel.on("click.calendarNav", ".js-calendar-prev", function () {
+      if (months.length <= 1) return;
+      currentIdx = (currentIdx - 1 + months.length) % months.length;
+      renderMonth(currentIdx);
+    });
+
+    $panel.on("click.calendarNav", ".js-calendar-next", function () {
+      if (months.length <= 1) return;
+      currentIdx = (currentIdx + 1) % months.length;
+      renderMonth(currentIdx);
+    });
+  }
+
 
   $(function () {
     initNewsSection();
@@ -482,5 +544,6 @@
     initTodaySection();
     initServiceSection();
     initOverviewSection();
+    initCalendarSection();
   });
 })(window, window.jQuery);

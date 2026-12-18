@@ -141,37 +141,157 @@
       </div>
     </section>
 
-    <section class="home-notice" aria-label="공지 및 학사일정">
-      <div class="home-notice__panel">
+  <section class="home-notice" aria-label="공지 및 학사일정">
+    <div class="home-notice__panel">
+      <div class="home-section__inner">
         <header class="home-section__heading">
           <h2>Notice</h2>
           <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
         </header>
+
         <ul class="notice-list">
-          <li><a href="#">2027학년도 1학기 재입학 신청 안내 <time datetime="2026-12-03">26.12.03</time></a></li>
-          <li><a href="#">2026-2학기 재학생 분할등록(4차) 안내 <time datetime="2026-11-09">26.11.09</time></a></li>
-          <li><a href="#">2026학년도 동계 계절학기 시행 안내 <time datetime="2026-11-02">26.11.02</time></a></li>
-          <li><a href="#">2026년 중앙대학교 서울캠퍼스 행정인턴 상시채용 공고 <time datetime="2026-10-27">26.10.27</time></a></li>
-          <li><a href="#">대학교 사칭 대리구매 사기 피해 예방 안내 <time datetime="2026-09-17">26.09.17</time></a></li>
+          <li>
+            <a href="#">
+              <span class="notice-list__title">
+                <span class="notice-list__text">2027학년도 1학기 재입학 신청 안내</span>
+                <span class="notice-badge notice-badge--hot">HOT</span>
+                <span class="notice-list__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="notice-list__meta">
+                <time datetime="2026-12-03">26.12.03</time>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="notice-list__title">
+                <span class="notice-list__text">2026-2학기 재학생 분할등록(4차) 안내</span>
+                <span class="notice-badge notice-badge--hot">HOT</span>
+                <span class="notice-list__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="notice-list__meta">
+                <time datetime="2026-11-09">26.11.09</time>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="notice-list__title">
+                <span class="notice-list__text">2026학년도 동계 계절학기 시행 안내</span>
+                <span class="notice-badge notice-badge--hot">HOT</span>
+                <span class="notice-list__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="notice-list__meta">
+                <time datetime="2026-11-02">26.11.02</time>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="notice-list__title">
+                <span class="notice-list__text">2026년 중앙대학교 서울캠퍼스 행정인턴 상시채용 공고</span>
+                <span class="notice-badge notice-badge--hot">HOT</span>
+                <span class="notice-list__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="notice-list__meta">
+                <time datetime="2026-10-27">26.10.27</time>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="notice-list__title">
+                <span class="notice-list__text">대학교 사칭 대리구매 사기 피해 예방 안내</span>
+                <span class="notice-badge notice-badge--hot">HOT</span>
+                <span class="notice-list__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="notice-list__meta">
+                <time datetime="2026-09-17">26.09.17</time>
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
+    </div>
 
-      <section class="calendar-panel" aria-labelledby="calendar-title">
+    <section class="calendar-panel" aria-labelledby="calendar-title">
+      <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="calendar-title">Calendar</h2>
           <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
         </header>
+
         <div class="calendar-panel__content">
-          <p class="calendar-panel__month"><strong>12</strong><span>December<br>2026</span></p>
+          <div class="calendar-panel__aside">
+            <p class="calendar-panel__month">
+              <strong>12</strong>
+              <span class="calendar-panel__month-meta">
+                <span>December</span>
+                <span>2026</span>
+              </span>
+            </p>
+            <div class="calendar-panel__nav" role="group" aria-label="학사일정 월 이동">
+              <button type="button" class="carousel__btn carousel__btn--prev js-calendar-prev" aria-label="이전 달 일정"></button>
+              <button type="button" class="carousel__btn carousel__btn--next js-calendar-next" aria-label="다음 달 일정"></button>
+            </div>
+          </div>
+
           <ol class="calendar-list">
-            <li><time datetime="2026-12-01">12.01</time><span>~ 2027.01.04</span><p>2027년 1학기 전공개방모집 희망전공 신청 및 정정</p></li>
-            <li><time datetime="2026-12-01">12.01</time><span>~ 12.28</span><p>2026년 2학기 강의평가 실시</p></li>
-            <li><time datetime="2026-12-02">12.02</time><span>~ 12.04</span><p>2026년 동계 계절학기 수강료 납부(1차)</p></li>
-            <li><time datetime="2026-12-09">12.09</time><span>~ 12.10</span><p>2026년 동계 계절학기 수강료 납부(2차)</p></li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-01">12.<strong>01</strong></time>
+                <span>~ 2027.01.04</span>
+              </div>
+              <p>2027년 1학기 전공개방모집 희망전공 신청 및 정정</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-01">12.<strong>01</strong></time>
+                <span>~ 12.28</span>
+              </div>
+              <p>2026년 2학기 강의평가 실시</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-02">12.<strong>02</strong></time>
+                <span>~ 12.04</span>
+              </div>
+              <p>2026년 동계 계절학기 수강료 납부(1차)</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-09">12.<strong>09</strong></time>
+                <span>~ 12.10</span>
+              </div>
+              <p>2026년 동계 계절학기 수강료 납부(2차)</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-15">12.<strong>15</strong></time>
+                <span>~ 12.21</span>
+              </div>
+              <p>2026년 2학기 기말시험(16주차)</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-15">12.<strong>15</strong></time>
+                <span>~ 12.28</span>
+              </div>
+              <p>2026년 ２학기 성적입력</p>
+            </li>
+            <li>
+              <div class="calendar-list__date">
+                <time datetime="2026-12-22">12.<strong>22</strong></time>
+                <span>~ 2027.02.28</span>
+              </div>
+              <p>2026년 겨울방학</p>
+            </li>
           </ol>
         </div>
-      </section>
+      </div>
     </section>
+  </section>
+
 
   <section class="home-research home-section" aria-labelledby="research-title">
   <div class="home-section__inner">

@@ -58,7 +58,9 @@ button {
 .site-nav,
 .home-section__inner,
 .site-footer__inner {
-  width: min(100% - #{$side-gutter * 2}, #{$content-width});
+  max-width:144rem;
+  padding: 0 min(80px, 5.6%);
+  //width: min(100% - #{$side-gutter * 2}, #{$content-width});
   margin-inline: auto;
 }
 
@@ -205,7 +207,7 @@ button {
   width: 100%;
   max-width: 144rem; // 1440px
   margin-inline: auto;
-  padding: 0 5.6%;
+  padding: 0 min(80px, 5.6%);
 }
 
 @media (max-width: 768px) {
@@ -351,23 +353,34 @@ button {
   }
 }
 
+// 2. 홈 공지사항 & 학사일정
 .home-notice {
-  min-height: 71.2rem;
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: linear-gradient(90deg, $background-gray 50%, $brand-blue 50%);
 
   &__panel,
   .calendar-panel {
-    padding: 8rem;
+    min-width: 0;
+    padding: 8rem 0;
   }
 
   &__panel {
     background: $background-gray;
+
+    .home-section__inner {
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: 0;
+      padding: 0 min(6rem, 8.3%) 0 min(8rem, 11%);
+    }
   }
 
   .home-section__heading {
     padding-bottom: 2.8rem;
-    border-bottom: 1px solid $brand-navy;
+    border-bottom: 2px solid $brand-navy;
   }
 }
 
@@ -378,66 +391,469 @@ button {
   list-style: none;
 }
 
-.notice-list li {
-  padding: 1.8rem 0;
-  border-bottom: 1px solid $line-border;
-  font-size: 1.5rem;
+.notice-list {
+  li {
+    border-bottom: 1px solid $line-border;
 
-  a {
-    display: flex;
-    justify-content: space-between;
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2.4rem 0;
+      color: $text-primary;
+      transition: color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        .notice-list__text {
+          color: $brand-blue;
+        }
+
+        .notice-list__arrow {
+          opacity: 1;
+          transform: translateX(0);
+          color: $brand-blue;
+        }
+      }
+    }
+
+    &:first-child .notice-list__text {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.056rem;
+    }
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
     gap: 1rem;
   }
 
-  time {
+  &__text {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-family: $font-kr;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.036rem;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+
+  &__meta {
     flex: 0 0 auto;
-    color: $text-secondary;
+    display: inline-flex;
+    align-items: center;
+
+    time {
+      font-family: $font-latin;
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: $text-secondary;
+    }
+  }
+
+  &__arrow {
+    flex: 0 0 auto;
+    font-size: 1.6rem;
+    line-height: 1;
+    opacity: 0;
+    transform: translateX(-0.6rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+}
+
+.notice-badge--hot {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-latin;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: $brand-blue;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 0.2rem solid $point-red;
+    background: transparent;
   }
 }
 
 .calendar-panel {
+  position: relative;
+  height: 71.2rem;
   color: $background-white;
-  background: $brand-blue;
+  background-color: $brand-blue;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    border-top: 3rem solid rgba(255, 255, 255, 0.08);
+    border-right: 3rem solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .home-section__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 72rem;
+    margin-left: 0;
+    margin-right: auto;
+    height: 100%;
+    padding: 0 min(8rem, 11%) 0 min(4rem, 5.6%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-section__heading {
+    border-bottom: none;
+
+    @media (max-width: 768px) {
+      padding-bottom: 0;
+      margin-bottom: 2rem;
+    }
+
+    .more-link {
+      color: $background-white;
+
+      span {
+        border-color: rgba($background-white, 0.7);
+
+        > img {
+          filter: brightness(300);
+        }
+      }
+    }
+  }
 
   &__content {
+    flex: 1 1 auto;
+    min-height: 0;
     display: grid;
-    grid-template-columns: 12rem 1fr;
-    gap: 2rem;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: stretch;
+  }
+
+  &__aside {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3.2rem;
   }
 
   &__month {
-    margin: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: $background-white;
+    font-family: $font-latin;
+    line-height: 1;
 
     strong {
       display: block;
-      font: 800 8rem/1 $font-latin;
+      font-weight: 700;
+      font-size: clamp(9.2rem, 72cqi, 12.8rem);
+      letter-spacing: -0.832rem;
+      line-height: 1;
     }
 
-    span {
+    &-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    span:not(.calendar-panel__month-meta) {
+      font-size: clamp(1.6rem, 11.5cqi, 1.8rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: $background-white;
+
+      + span {
+        font-weight: 400;
+        color: #cfe4f7;
+      }
+    }
+  }
+
+  &__nav {
+    display: inline-flex;
+    margin-top: auto;
+
+    .carousel__btn {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 4.8rem;
+      height: 4.8rem;
+      color: $background-white;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: #005bac;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1.6rem;
+        height: 1.6rem;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+        background-color: $background-white;
+      }
+
+      + .carousel__btn {
+        border-left: 0;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $footer-link-highlight;
+        border-color: $footer-link-highlight;
+
+        &::before {
+          background-color: $footer-link-highlight;
+        }
+      }
+    }
+  }
+}
+
+.calendar-list {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 42rem;
+  overflow-y: auto;
+  padding-right: 1.6rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($background-white, 0.85) rgba($background-white, 0.2);
+
+  &::-webkit-scrollbar {
+    width: 0.4rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba($background-white, 0.2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($background-white, 0.85);
+  }
+
+  li {
+    display: flex;
+    align-items: stretch;
+    column-gap: 1rem;
+    color: $background-white;
+    font-family: $font-latin;
+
+    > div {
+      flex: 0 0 26.5%;
+      width: 26.5%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 2rem;
+
+      time {
+        font-size: clamp(1.4rem, 4.2cqi, 1.8rem);
+        font-weight: 500;
+        line-height: 1.5;
+        color: $background-white;
+
+        strong {
+          font-size: clamp(3.8rem, 9.8cqi, 4.2rem);
+          font-weight: 700;
+          line-height: 1;
+        }
+      }
+
+      span {
+        font-size: clamp(1.5rem, 4.4cqi, 1.9rem);
+        font-weight: 700;
+        letter-spacing: -0.085rem;
+        color: #6bbde1;
+      }
+    }
+
+    > p {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0 0 0 2rem;
+      border-left: 1px solid rgba($background-white, 0.4);
+      font-family: $font-kr;
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.054rem;
+      color: $background-white;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: -0.6rem;
+        top: 0.65rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 0.2rem solid $background-white;
+        background-color: $brand-blue;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-notice {
+    grid-template-columns: 1fr;
+    background: none;
+
+    &__panel,
+    .calendar-panel {
+      height: auto;
+      padding: 5.6rem 0;
+
+      .home-section__inner {
+        width:100%;
+        max-width: 100%;
+        margin-inline: auto;
+        padding: 0 1.6rem;
+      }
+    }
+
+    .calendar-panel::after {
+      right: 0;
+      top: 4rem;
+      left: unset;
+      bottom: unset;
+      border: 2rem solid rgba(255, 255, 255, 0.08);
+      border-right: 0;
+      width: 50%;
+    }
+  }
+
+  .notice-list {
+    li a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 1.8rem 0;
+    }
+
+    li:first-child .notice-list__text {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.038rem;
+    }
+
+    &__title {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    &__text {
+      font-size: 1.6rem;
+    }
+
+    &__meta time {
       font-size: 1.3rem;
     }
+
+    &__arrow {
+      display: none;
+    }
+  }
+
+  .calendar-panel {
+    &__content {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+
+    &__aside {
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__month {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.2rem;
+
+      strong {
+        font-size: clamp(6.4rem, 26cqi, 9.2rem);
+        letter-spacing: -0.35rem;
+      }
+
+      span:not(.calendar-panel__month-meta) {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  .calendar-list {
+    max-height: 36rem;
+    padding-right: 0.8rem;
+
+    li {
+      > div {
+        flex-basis: 30%;
+        width: 30%;
+
+        time {
+          font-size: clamp(1.4rem, 5cqi, 1.8rem);
+
+          strong {
+            font-size: clamp(3.2rem, 11.5cqi, 3.8rem);
+          }
+        }
+
+        span {
+          font-size: clamp(1.4rem, 5.2cqi, 1.9rem);
+        }
+      }
+
+      > p {
+        padding: 0.2rem 0 1.6rem 1.8rem;
+        font-size: 1.6rem;
+      }
+
+      &:last-child > p {
+        padding-bottom: 0;
+      }
+    }
   }
 }
 
-.calendar-list li {
-  display: grid;
-  grid-template-columns: 7rem 9rem 1fr;
-  gap: 1rem;
-  padding: 0 0 2rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.4);
 
-  time,
-  span,
-  p {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-
-  span {
-    color: $text-on-navy;
-  }
-}
-
+// 3. 홈 연구성과
 .home-research {
   min-height: 82.7rem;
   color: $background-white;
@@ -1677,11 +2093,6 @@ button {
   .home-research__content,
   .home-notice {
     grid-template-columns: 1fr;
-  }
-
-  .home-notice__panel,
-  .home-notice .calendar-panel {
-    padding: 5rem 2.4rem;
   }
 
   .today-grid {
