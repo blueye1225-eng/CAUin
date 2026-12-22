@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>중앙대학교</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
-  
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
   <header class="site-header">
     <aside class="notice-strip" aria-label="주요 공지">
       <span class="notice-strip__label">NOTICE</span>
@@ -36,18 +37,25 @@
     </nav>
   </header>
 
-  <main class="home">
-    <section class="home-hero" aria-labelledby="hero-title">
-      <div class="home-hero__backdrop" aria-label="중앙대학교 홍보 영상 배경">
-        <img src="/img/herobg.jpg" alt="중앙대학교 홍보 영상 배경">
+  <main id="main" class="home">
+      <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__backdrop" aria-hidden="true">
+        <img src="/img/herobg.jpg" alt="">
       </div>
-      <div class="home-hero__visual" aria-label="중앙대학교 서울캠퍼스 건물 전경">
-        <img src="/img/hero_visual.jpg" alt="중앙대학교 서울캠퍼스 건물 전경">
-      </div>
-      <h1 class="home-hero__title" id="hero-title">Open Your<br>Future.</h1>
-      <div class="home-hero__controls" aria-label="홍보 영상 제어">
-        <button type="button" aria-label="영상 일시 정지"><img src="/img/pause_icon.svg" alt=""></button>
-        <button type="button" aria-label="동영상 닫기"><img src="/img/close_icon.svg" alt=""></button>
+
+      <div class="home-hero__inner">
+        <div class="home-hero__visual">
+          <video src="https://www.postech.ac.kr/_res/postech/kor/etc/40th%20ceremony_dark%20(2).mp4" autoplay="" muted="" data-random-loop="" aria-hidden="true" role="presentation" playsinline=""></video>
+        </div>
+
+        <h1 class="home-hero__title" id="hero-title">Open Your<br>Future.</h1>
+
+        <div class="home-hero__controls" role="group" aria-label="홍보 영상 제어">
+          <button type="button" class="carousel__btn carousel__btn--toggle js-hero-toggle" aria-label="영상 일시 정지" aria-pressed="false"></button>
+          <button type="button" class="home-hero__close js-hero-close" aria-label="동영상 닫기">
+            <span>동영상 닫기</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -55,7 +63,7 @@
       <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="news-title">CAU News</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
+          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
         </header>
 
         <div class="home-news__content">
@@ -141,389 +149,389 @@
       </div>
     </section>
 
-  <section class="home-notice" aria-label="공지 및 학사일정">
-    <div class="home-notice__panel">
-      <div class="home-section__inner">
-        <header class="home-section__heading">
-          <h2>Notice</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
-        </header>
+    <section class="home-notice" aria-label="공지 및 학사일정">
+      <div class="home-notice__panel">
+        <div class="home-section__inner">
+          <header class="home-section__heading">
+            <h2>Notice</h2>
+            <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+          </header>
 
-        <ul class="notice-list">
-          <li>
-            <a href="#">
-              <span class="notice-list__title">
-                <span class="notice-list__text">2027학년도 1학기 재입학 신청 안내</span>
-                <span class="notice-badge notice-badge--hot">HOT</span>
-                <span class="notice-list__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="notice-list__meta">
-                <time datetime="2026-12-03">26.12.03</time>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span class="notice-list__title">
-                <span class="notice-list__text">2026-2학기 재학생 분할등록(4차) 안내</span>
-                <span class="notice-badge notice-badge--hot">HOT</span>
-                <span class="notice-list__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="notice-list__meta">
-                <time datetime="2026-11-09">26.11.09</time>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span class="notice-list__title">
-                <span class="notice-list__text">2026학년도 동계 계절학기 시행 안내</span>
-                <span class="notice-badge notice-badge--hot">HOT</span>
-                <span class="notice-list__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="notice-list__meta">
-                <time datetime="2026-11-02">26.11.02</time>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span class="notice-list__title">
-                <span class="notice-list__text">2026년 중앙대학교 서울캠퍼스 행정인턴 상시채용 공고</span>
-                <span class="notice-badge notice-badge--hot">HOT</span>
-                <span class="notice-list__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="notice-list__meta">
-                <time datetime="2026-10-27">26.10.27</time>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <span class="notice-list__title">
-                <span class="notice-list__text">대학교 사칭 대리구매 사기 피해 예방 안내</span>
-                <span class="notice-badge notice-badge--hot">HOT</span>
-                <span class="notice-list__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="notice-list__meta">
-                <time datetime="2026-09-17">26.09.17</time>
-              </span>
-            </a>
-          </li>
-        </ul>
+          <ul class="notice-list">
+            <li>
+              <a href="#">
+                <span class="notice-list__title">
+                  <span class="notice-list__text">2027학년도 1학기 재입학 신청 안내</span>
+                  <span class="notice-badge notice-badge--hot">HOT</span>
+                  <span class="notice-list__arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="notice-list__meta">
+                  <time datetime="2026-12-03">26.12.03</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span class="notice-list__title">
+                  <span class="notice-list__text">2026-2학기 재학생 분할등록(4차) 안내</span>
+                  <span class="notice-badge notice-badge--hot">HOT</span>
+                  <span class="notice-list__arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="notice-list__meta">
+                  <time datetime="2026-11-09">26.11.09</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span class="notice-list__title">
+                  <span class="notice-list__text">2026학년도 동계 계절학기 시행 안내</span>
+                  <span class="notice-badge notice-badge--hot">HOT</span>
+                  <span class="notice-list__arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="notice-list__meta">
+                  <time datetime="2026-11-02">26.11.02</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span class="notice-list__title">
+                  <span class="notice-list__text">2026년 중앙대학교 서울캠퍼스 행정인턴 상시채용 공고</span>
+                  <span class="notice-badge notice-badge--hot">HOT</span>
+                  <span class="notice-list__arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="notice-list__meta">
+                  <time datetime="2026-10-27">26.10.27</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span class="notice-list__title">
+                  <span class="notice-list__text">대학교 사칭 대리구매 사기 피해 예방 안내</span>
+                  <span class="notice-badge notice-badge--hot">HOT</span>
+                  <span class="notice-list__arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="notice-list__meta">
+                  <time datetime="2026-09-17">26.09.17</time>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <section class="calendar-panel" aria-labelledby="calendar-title">
-      <div class="home-section__inner">
-        <header class="home-section__heading">
-          <h2 id="calendar-title">Calendar</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
-        </header>
+      <div class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="home-section__inner">
+          <header class="home-section__heading">
+            <h2 id="calendar-title">Calendar</h2>
+            <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+          </header>
 
-        <div class="calendar-panel__content">
-          <div class="calendar-panel__aside">
-            <p class="calendar-panel__month">
-              <strong>12</strong>
-              <span class="calendar-panel__month-meta">
-                <span>December</span>
-                <span>2026</span>
-              </span>
-            </p>
-            <div class="calendar-panel__nav" role="group" aria-label="학사일정 월 이동">
-              <button type="button" class="carousel__btn carousel__btn--prev js-calendar-prev" aria-label="이전 달 일정"></button>
-              <button type="button" class="carousel__btn carousel__btn--next js-calendar-next" aria-label="다음 달 일정"></button>
+          <div class="calendar-panel__content">
+            <div class="calendar-panel__aside">
+              <p class="calendar-panel__month">
+                <strong>12</strong>
+                <span class="calendar-panel__month-meta">
+                  <span>December</span>
+                  <span>2026</span>
+                </span>
+              </p>
+              <div class="calendar-panel__nav" role="group" aria-label="학사일정 월 이동">
+                <button type="button" class="carousel__btn carousel__btn--prev js-calendar-prev" aria-label="이전 달 일정"></button>
+                <button type="button" class="carousel__btn carousel__btn--next js-calendar-next" aria-label="다음 달 일정"></button>
+              </div>
             </div>
-          </div>
 
-          <ol class="calendar-list">
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-01">12.<strong>01</strong></time>
-                <span>~ 2027.01.04</span>
-              </div>
-              <p>2027년 1학기 전공개방모집 희망전공 신청 및 정정</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-01">12.<strong>01</strong></time>
-                <span>~ 12.28</span>
-              </div>
-              <p>2026년 2학기 강의평가 실시</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-02">12.<strong>02</strong></time>
-                <span>~ 12.04</span>
-              </div>
-              <p>2026년 동계 계절학기 수강료 납부(1차)</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-09">12.<strong>09</strong></time>
-                <span>~ 12.10</span>
-              </div>
-              <p>2026년 동계 계절학기 수강료 납부(2차)</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-15">12.<strong>15</strong></time>
-                <span>~ 12.21</span>
-              </div>
-              <p>2026년 2학기 기말시험(16주차)</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-15">12.<strong>15</strong></time>
-                <span>~ 12.28</span>
-              </div>
-              <p>2026년 ２학기 성적입력</p>
-            </li>
-            <li>
-              <div class="calendar-list__date">
-                <time datetime="2026-12-22">12.<strong>22</strong></time>
-                <span>~ 2027.02.28</span>
-              </div>
-              <p>2026년 겨울방학</p>
-            </li>
-          </ol>
+            <ol class="calendar-list">
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-01">12.<strong>01</strong></time>
+                  <span>~ 2027.01.04</span>
+                </div>
+                <p>2027년 1학기 전공개방모집 희망전공 신청 및 정정</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-01">12.<strong>01</strong></time>
+                  <span>~ 12.28</span>
+                </div>
+                <p>2026년 2학기 강의평가 실시</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-02">12.<strong>02</strong></time>
+                  <span>~ 12.04</span>
+                </div>
+                <p>2026년 동계 계절학기 수강료 납부(1차)</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-09">12.<strong>09</strong></time>
+                  <span>~ 12.10</span>
+                </div>
+                <p>2026년 동계 계절학기 수강료 납부(2차)</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-15">12.<strong>15</strong></time>
+                  <span>~ 12.21</span>
+                </div>
+                <p>2026년 2학기 기말시험(16주차)</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-15">12.<strong>15</strong></time>
+                  <span>~ 12.28</span>
+                </div>
+                <p>2026년 2학기 성적입력</p>
+              </li>
+              <li>
+                <div class="calendar-list__date">
+                  <time datetime="2026-12-22">12.<strong>22</strong></time>
+                  <span>~ 2027.02.28</span>
+                </div>
+                <p>2026년 겨울방학</p>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
-  </section>
 
+    <section class="home-research home-section" aria-labelledby="research-title">
+      <div class="home-section__inner">
+        <header class="home-section__heading">
+          <h2 id="research-title">Research</h2>
+          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+        </header>
 
-  <section class="home-research home-section" aria-labelledby="research-title">
-  <div class="home-section__inner">
-    <header class="home-section__heading">
-      <h2 id="research-title">Research</h2>
-      <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
-    </header>
+        <div class="home-research__content">
+          <!-- 비주얼 슬라이더 -->
+          <div class="home-research__visual-wrap">
+            <div class="research-visual-slider">
+              <div class="home-research__visual-item">
+                <figure class="home-research__visual">
+                  <img src="/img/research_visual.png" alt="전고체전지의 적층 구조를 표현한 그래픽">
+                </figure>
+              </div>
+              <div class="home-research__visual-item">
+                <figure class="home-research__visual">
+                  <img src="/img/research_visual2.png" alt="당쇄 표적 금나노막대 광열면역치료 연구 그래픽">
+                </figure>
+              </div>
+              <div class="home-research__visual-item">
+                <figure class="home-research__visual">
+                  <img src="/img/research_visual3.png" alt="세 번째 연구성과 그래픽">
+                </figure>
+              </div>
+              <div class="home-research__visual-item">
+                <figure class="home-research__visual">
+                  <img src="/img/research_visual4.png" alt="네 번째 연구성과 그래픽">
+                </figure>
+              </div>
+            </div>
+          </div>
 
-    <div class="home-research__content">
-      <!-- 비주얼 슬라이더 -->
-      <div class="home-research__visual-wrap">
-        <div class="research-visual-slider">
-          <div class="home-research__visual-item">
-            <figure class="home-research__visual">
-              <img src="/img/research_visual.png" alt="전고체전지의 적층 구조를 표현한 그래픽">
-            </figure>
+          <!-- 스토리 슬라이더 -->
+          <div class="home-research__story">
+            <div class="research-story-slider">
+              <article class="home-research__story-slide">
+                <h3>에너지시스템공학부 문장혁 교수 연구팀, 상온 저가압 전고체전지 구동 기술 개발</h3>
+                <p>에너지시스템공학부 문장혁 교수와 한국기초과학지원연구원(KBSI) 이영주 박사가 참여한 공동연구팀이 상온과 낮은 외부 압력에서 안정적으로 작동하는 전고체 리튬금속전지 기술을 개발했다.</p>
+                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+              </article>
+
+              <article class="home-research__story-slide">
+                <h3>류홍제 교수, 세계 최고 권위‘Proceedings of the IEEE’ 초청논문 게재</h3>
+                <p>전력전자 기술을 접목한 차세대 고전압 펄스 발생(Pulsed Power)분야의 연구 역량을 인정받아 초청 논문(Invited Paper)을 게재했다.</p>
+                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+              </article>
+
+              <article class="home-research__story-slide">
+                <h3>약학대학 김은영 교수팀,국제공동연구로 FDA 소아신약개발·허가 유형별 규제성과 규명</h3>
+                <p>미국 FDA의 소아 가속승인 의약품을 개발·허가 양상에 따라 세 가지유형으로 분류하고, 유형별 임상 근거와 정식승인 전환의 차이를규명하였다.</p>
+                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+              </article>
+
+              <article class="home-research__story-slide">
+                <h3>최종훈 교수 연구팀, 당쇄 표적금나노막대 탑재한 광열면역치료가능성 제시</h3>
+                <p>융합공학부 최종훈 교수 연구팀이 한양대학교 ERICA 양철수 교수연구팀과 함께 당쇄를 표적으로 하는 금나노막대 나노플랫폼을개발했다.</p>
+                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
           </div>
-          <div class="home-research__visual-item">
-            <figure class="home-research__visual">
-              <img src="/img/research_visual2.png" alt="당쇄 표적 금나노막대 광열면역치료 연구 그래픽">
-            </figure>
-          </div>
-          <div class="home-research__visual-item">
-            <figure class="home-research__visual">
-              <img src="/img/research_visual3.png" alt="세 번째 연구성과 그래픽">
-            </figure>
-          </div>
-          <div class="home-research__visual-item">
-            <figure class="home-research__visual">
-              <img src="/img/research_visual4.png" alt="네 번째 연구성과 그래픽">
-            </figure>
+
+          <!-- 캐러셀 컨트롤 (PC에서는 스토리 칼럼 하단에 배치, 모바일에서는 맨 아래로 배치) -->
+          <div class="carousel" role="group" aria-label="연구성과 슬라이드">
+            <div class="carousel__pagination">
+              <ul class="carousel__indicators" aria-hidden="true"></ul>
+              <div class="carousel__status"><span>01</span> / 01</div>
+            </div>
+            <div class="carousel__controls">
+              <button type="button" class="carousel__btn carousel__btn--prev js-research-prev" aria-label="이전 연구성과"></button>
+              <button type="button" class="carousel__btn carousel__btn--toggle js-research-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+              <button type="button" class="carousel__btn carousel__btn--next js-research-next" aria-label="다음 연구성과"></button>
+            </div>
           </div>
         </div>
       </div>
-      <!-- 스토리 슬라이더 -->
-      <div class="home-research__story">
-        <div class="research-story-slider">
-          <article class="home-research__story-slide">
-            <h3>에너지시스템공학부 문장혁 교수 연구팀, 상온 저가압 전고체전지 구동 기술 개발</h3>
-            <p>에너지시스템공학부 문장혁 교수와 한국기초과학지원연구원(KBSI) 이영주 박사가 참여한 공동연구팀이 상온과 낮은 외부 압력에서 안정적으로 작동하는 전고체 리튬금속전지 기술을 개발했다.</p>
-            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-          </article>
+    </section>
 
-          <article class="home-research__story-slide">
-            <h3>류홍제 교수, 세계 최고 권위‘Proceedings of the IEEE’ 초청논문 게재</h3>
-            <p>전력전자 기술을 접목한 차세대 고전압 펄스 발생(Pulsed Power)분야의 연구 역량을 인정받아 초청 논문(Invited Paper)을 게재했다.</p>
-            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-          </article>
+    <section class="home-today home-section" aria-labelledby="today-title">
+      <div class="home-today__bg-deco" aria-hidden="true"></div>
 
-          <article class="home-research__story-slide">
-            <h3>약학대학 김은영 교수팀,국제공동연구로 FDA 소아신약개발·허가 유형별 규제성과 규명</h3>
-            <p>미국 FDA의 소아 가속승인 의약품을 개발·허가 양상에 따라 세 가지유형으로 분류하고, 유형별 임상 근거와 정식승인 전환의 차이를규명하였다.</p>
-            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-          </article>
+      <div class="home-section__inner">
+        <header class="home-section__heading">
+          <h2 id="today-title">CAU Today</h2>
+          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+        </header>
 
-          <article class="home-research__story-slide">
-            <h3>최종훈 교수 연구팀, 당쇄 표적금나노막대 탑재한 광열면역치료가능성 제시</h3>
-            <p>융합공학부 최종훈 교수 연구팀이 한양대학교 ERICA 양철수 교수연구팀과 함께 당쇄를 표적으로 하는 금나노막대 나노플랫폼을개발했다.</p>
-            <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-
-      <!-- 캐러셀 컨트롤 (PC에서는 스토리 칼럼 하단에 배치, 모바일에서는 맨 아래로 배치) -->
-      <div class="carousel" role="group" aria-label="연구성과 슬라이드">
-        <div class="carousel__pagination">
-          <ul class="carousel__indicators" aria-hidden="true"></ul>
-          <div class="carousel__status"><span>01</span> / 01</div>
-        </div>
-        <div class="carousel__controls">
-          <button type="button" class="carousel__btn carousel__btn--prev js-research-prev" aria-label="이전 연구성과"></button>
-          <button type="button" class="carousel__btn carousel__btn--toggle js-research-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-          <button type="button" class="carousel__btn carousel__btn--next js-research-next" aria-label="다음 연구성과"></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-  <section class="home-today home-section" aria-labelledby="today-title">
-    <div class="home-today__bg-deco" aria-hidden="true"></div>
-
-    <div class="home-section__inner">
-      <header class="home-section__heading">
-        <h2 id="today-title">CAU Today</h2>
-        <a class="more-link" href="#">More <span aria-hidden="true"><img src="/img/more_icon.svg" alt=""></span></a>
-      </header>
-
-      <div class="today-slider">
-        <!-- Slide 01 -->
-        <div class="today-slider__page">
-          <div class="today-grid">
-            <article class="today-card today-card--interview">
-              <a class="today-card__link" href="#">
-                <div class="today-card__media">
-                  <div class="today-card__image">
-                    <img src="/img/today_interview.jpg" alt="김나영 학생 인터뷰 썸네일">
-                  </div>
-                  <span class="today-card__frame" aria-hidden="true"></span>
-                  <span class="today-card__arrow" aria-hidden="true"></span>
-                </div>
-                <p class="today-card__category">Interview</p>
-                <h3>설화 속 새로운 시선을 AI 애니메이션으로 그리다. 김나영 (예술대학원 공연영상학과)</h3>
-              </a>
-            </article>
-
-            <article class="today-card today-card--middle">
-              <a class="today-card__link" href="#">
-                <div class="today-card__media">
-                  <div class="today-card__image">
-                    <img src="/img/today_cau_news.jpg" alt="파워중앙인 VOL.54 미셸 강 기사 썸네일">
-                  </div>
-                  <span class="today-card__frame" aria-hidden="true"></span>
-                  <span class="today-card__arrow" aria-hidden="true"></span>
-                </div>
-                <p class="today-card__category">CAU News</p>
-                <h3>‘의와 참’을 품고, 조지아의 변화를 향해 영어영문학과 85학번 미셸 강 (Michelle Kang)</h3>
-              </a>
-            </article>
-
-            <div class="today-card today-card--split">
-              <article class="today-card__item">
+        <div class="today-slider">
+          <!-- Slide 01 -->
+          <div class="today-slider__page">
+            <div class="today-grid">
+              <article class="today-card today-card--interview">
                 <a class="today-card__link" href="#">
                   <div class="today-card__media">
                     <div class="today-card__image">
-                      <img src="/img/today_campus_news.jpg" alt="중앙대학교 캠퍼스 전경">
+                      <img src="/img/today_interview.jpg" alt="김나영 학생 인터뷰 썸네일">
+                    </div>
+                    <span class="today-card__frame" aria-hidden="true"></span>
+                    <span class="today-card__arrow" aria-hidden="true"></span>
+                  </div>
+                  <p class="today-card__category">Interview</p>
+                  <h3>설화 속 새로운 시선을 AI 애니메이션으로 그리다. 김나영 (예술대학원 공연영상학과)</h3>
+                </a>
+              </article>
+
+              <article class="today-card today-card--middle">
+                <a class="today-card__link" href="#">
+                  <div class="today-card__media">
+                    <div class="today-card__image">
+                      <img src="/img/today_cau_news.jpg" alt="파워중앙인 VOL.54 미셸 강 기사 썸네일">
                     </div>
                     <span class="today-card__frame" aria-hidden="true"></span>
                     <span class="today-card__arrow" aria-hidden="true"></span>
                   </div>
                   <p class="today-card__category">CAU News</p>
-                  <h3>미래교육원, 2026년 STEP 학습관리시스템(LMS) …</h3>
+                  <h3>‘의와 참’을 품고, 조지아의 변화를 향해 영어영문학과 85학번 미셸 강 (Michelle Kang)</h3>
                 </a>
               </article>
 
-              <article class="today-card__item today-card__item--youtube">
-                <a class="today-card__link" href="#">
-                  <div class="today-card__body">
-                    <p class="today-card__category">YouTube</p>
-                    <h3>[중앙사랑 35기 온라인 모집 설명회] 중앙을 피워낼 서른다섯 번째 중앙사랑을 찾습니다.</h3>
-                  </div>
-                  <div class="today-card__media today-card__media--thumb">
-                    <div class="today-card__thumb">
-                      <img src="/img/today_youtube_thumb.jpg" alt="중앙사랑 35기 온라인 모집 설명회 영상 썸네일">
-                      <span class="today-card__play" aria-hidden="true"></span>
+              <div class="today-card today-card--split">
+                <article class="today-card__item">
+                  <a class="today-card__link" href="#">
+                    <div class="today-card__media">
+                      <div class="today-card__image">
+                        <img src="/img/today_campus_news.jpg" alt="중앙대학교 캠퍼스 전경">
+                      </div>
+                      <span class="today-card__frame" aria-hidden="true"></span>
+                      <span class="today-card__arrow" aria-hidden="true"></span>
                     </div>
-                    <span class="today-card__frame" aria-hidden="true"></span>
-                    <span class="today-card__arrow" aria-hidden="true"></span>
-                  </div>
-                </a>
-              </article>
+                    <p class="today-card__category">CAU News</p>
+                    <h3>미래교육원, 2026년 STEP 학습관리시스템(LMS) …</h3>
+                  </a>
+                </article>
+
+                <article class="today-card__item today-card__item--youtube">
+                  <a class="today-card__link" href="#">
+                    <div class="today-card__body">
+                      <p class="today-card__category">YouTube</p>
+                      <h3>[중앙사랑 35기 온라인 모집 설명회] 중앙을 피워낼 서른다섯 번째 중앙사랑을 찾습니다.</h3>
+                    </div>
+                    <div class="today-card__media today-card__media--thumb">
+                      <div class="today-card__thumb">
+                        <img src="/img/today_youtube_thumb.jpg" alt="중앙사랑 35기 온라인 모집 설명회 영상 썸네일">
+                        <span class="today-card__play" aria-hidden="true"></span>
+                      </div>
+                      <span class="today-card__frame" aria-hidden="true"></span>
+                      <span class="today-card__arrow" aria-hidden="true"></span>
+                    </div>
+                  </a>
+                </article>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Slide 02 -->
-        <div class="today-slider__page">
-          <div class="today-grid">
-            <article class="today-card today-card--interview">
-              <a class="today-card__link" href="#">
-                <div class="today-card__media">
-                  <div class="today-card__image">
-                    <img src="/img/today_photo_news.jpg" alt="가을빛으로 물든 캠퍼스 전경">
-                  </div>
-                  <span class="today-card__frame" aria-hidden="true"></span>
-                  <span class="today-card__arrow" aria-hidden="true"></span>
-                </div>
-                <p class="today-card__category">Photo News</p>
-                <h3>가을빛으로 물든 캠퍼스</h3>
-              </a>
-            </article>
-
-            <article class="today-card today-card--middle">
-              <a class="today-card__link" href="#">
-                <div class="today-card__media">
-                  <div class="today-card__image">
-                    <img src="/img/today_hot_place.jpg" alt="파브리끄 상도 매장 전경">
-                  </div>
-                  <span class="today-card__frame" aria-hidden="true"></span>
-                  <span class="today-card__arrow" aria-hidden="true"></span>
-                </div>
-                <p class="today-card__category">Hot Place</p>
-                <h3>12월의 핫플레이스, 향과 온기를 만드는 곳 파브리끄 상도</h3>
-              </a>
-            </article>
-
-            <div class="today-card today-card--split">
-              <article class="today-card__item">
+          <!-- Slide 02 -->
+          <div class="today-slider__page">
+            <div class="today-grid">
+              <article class="today-card today-card--interview">
                 <a class="today-card__link" href="#">
                   <div class="today-card__media">
                     <div class="today-card__image">
-                      <img src="/img/today_cau_plus.jpg" alt="약학대학 동문회 골프대회 단체사진">
+                      <img src="/img/today_photo_news.jpg" alt="가을빛으로 물든 캠퍼스 전경">
                     </div>
                     <span class="today-card__frame" aria-hidden="true"></span>
                     <span class="today-card__arrow" aria-hidden="true"></span>
                   </div>
-                  <p class="today-card__category">CAU Plus+</p>
-                  <h3>우리 대학 약학대학 동문회 골프대회 성료</h3>
+                  <p class="today-card__category">Photo News</p>
+                  <h3>가을빛으로 물든 캠퍼스</h3>
                 </a>
               </article>
 
-              <article class="today-card__item">
+              <article class="today-card today-card--middle">
                 <a class="today-card__link" href="#">
-                  <div class="today-card__body">
-                    <p class="today-card__category">CAU News</p>
-                    <h3>체육대학·다빈치앵커사업단, ‘2026 다빈치 체육대학 앵커 JOB FESTIVAL’ 개최</h3>
-                  </div>
-                  <div class="today-card__media today-card__media--thumb">
-                    <div class="today-card__thumb">
-                      <img src="/img/today_job_festival.jpg" alt="다빈치 체육대학 앵커 JOB FESTIVAL 현장">
+                  <div class="today-card__media">
+                    <div class="today-card__image">
+                      <img src="/img/today_hot_place.jpg" alt="파브리끄 상도 매장 전경">
                     </div>
                     <span class="today-card__frame" aria-hidden="true"></span>
                     <span class="today-card__arrow" aria-hidden="true"></span>
                   </div>
+                  <p class="today-card__category">Hot Place</p>
+                  <h3>12월의 핫플레이스, 향과 온기를 만드는 곳 파브리끄 상도</h3>
                 </a>
               </article>
+
+              <div class="today-card today-card--split">
+                <article class="today-card__item">
+                  <a class="today-card__link" href="#">
+                    <div class="today-card__media">
+                      <div class="today-card__image">
+                        <img src="/img/today_cau_plus.jpg" alt="약학대학 동문회 골프대회 단체사진">
+                      </div>
+                      <span class="today-card__frame" aria-hidden="true"></span>
+                      <span class="today-card__arrow" aria-hidden="true"></span>
+                    </div>
+                    <p class="today-card__category">CAU Plus+</p>
+                    <h3>우리 대학 약학대학 동문회 골프대회 성료</h3>
+                  </a>
+                </article>
+
+                <article class="today-card__item">
+                  <a class="today-card__link" href="#">
+                    <div class="today-card__body">
+                      <p class="today-card__category">CAU News</p>
+                      <h3>체육대학·다빈치앵커사업단, ‘2026 다빈치 체육대학 앵커 JOB FESTIVAL’ 개최</h3>
+                    </div>
+                    <div class="today-card__media today-card__media--thumb">
+                      <div class="today-card__thumb">
+                        <img src="/img/today_job_festival.jpg" alt="다빈치 체육대학 앵커 JOB FESTIVAL 현장">
+                      </div>
+                      <span class="today-card__frame" aria-hidden="true"></span>
+                      <span class="today-card__arrow" aria-hidden="true"></span>
+                    </div>
+                  </a>
+                </article>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="carousel" role="group" aria-label="CAU Today 슬라이드">
-        <div class="carousel__status"><span>01</span> / 02</div>
-        <div class="carousel__progress" aria-hidden="true"><span></span></div>
-        <div class="carousel__controls">
-          <button type="button" class="carousel__btn carousel__btn--toggle js-today-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
-          <button type="button" class="carousel__btn carousel__btn--prev js-today-prev" aria-label="이전 콘텐츠"></button>
-          <button type="button" class="carousel__btn carousel__btn--next js-today-next" aria-label="다음 콘텐츠"></button>
+        <div class="carousel" role="group" aria-label="CAU Today 슬라이드">
+          <div class="carousel__status"><span>01</span> / 02</div>
+          <div class="carousel__progress" aria-hidden="true"><span></span></div>
+          <div class="carousel__controls">
+            <button type="button" class="carousel__btn carousel__btn--toggle js-today-toggle" aria-label="자동 재생 및 정지" aria-pressed="false"></button>
+            <button type="button" class="carousel__btn carousel__btn--prev js-today-prev" aria-label="이전 콘텐츠"></button>
+            <button type="button" class="carousel__btn carousel__btn--next js-today-next" aria-label="다음 콘텐츠"></button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
     <section class="home-service home-section" aria-labelledby="service-title">
       <div class="home-section__inner">
@@ -647,7 +655,7 @@
 
             <dl class="overview-stat">
               <dt>재학생충원율(정원 내)<small>2026년 11월 3일 기준</small></dt>
-              <dd>94.3<small>%</small></dt>
+              <dd>94.3<small>%</small></dd>
             </dl>
 
             <dl class="overview-stat">
@@ -690,56 +698,87 @@
         </div>
       </div>
     </section>
-
-
-
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <div class="site-footer__top">
-        <nav class="site-footer__links" aria-label="정책 및 관련 링크">
-          <a href="#">개인정보처리방침</a>
-          <a href="#">사이버감사실</a>
-          <a href="#">이메일수집거부</a>
-          <a href="#">윤리강령</a>
-          <a href="#">대학정보공시</a>
-          <a href="#">예결산공고</a>
-          <a href="#">입찰공고</a>
-          <a href="#">채용공고</a>
-        </nav>
-        <nav class="site-footer__social" aria-label="소셜 미디어">
-          <a href="#" aria-label="Facebook"><img src="/img/footer_facebook.svg" alt="" width="22" height="22"></a>
-          <a href="#" aria-label="Instagram"><img src="/img/footer_instagram.svg" alt="" width="22" height="22"></a>
-          <a href="#" aria-label="YouTube"><img src="/img/footer_youtube.svg" alt="" width="22" height="22"></a>
-        </nav>
+      <div class="site-footer__main">
+        <div class="site-footer__col site-footer__col--left">
+          <nav class="site-footer__links" aria-label="정책 및 관련 링크">
+            <a href="#">개인정보처리방침</a>
+            <a href="#">사이버감사실</a>
+            <a href="#">이메일수집거부</a>
+            <a href="#">윤리강령</a>
+            <a href="#">대학정보공시</a>
+            <a href="#">예결산공고</a>
+            <a href="#">입찰공고</a>
+            <a href="#">채용공고</a>
+          </nav>
+
+          <address class="site-footer__address">
+            <p class="site-footer__campus">
+              <strong>서울캠퍼스</strong>
+              <span>06974 서울특별시 동작구 흑석로 84</span>
+              <span>TEL. 02-820-5114~6114</span>
+              <span>FAX. 02-812-5384</span>
+            </p>
+            <p class="site-footer__campus site-footer__campus--davinci">
+              <strong>다빈치캠퍼스</strong>
+              <span>17546 경기도 안성시 대덕면 서동대로 4726</span>
+              <span>TEL. 031-670-3114~4114</span>
+              <span>FAX. 02-812-5384</span>
+            </p>
+          </address>
+        </div>
+
+        <div class="site-footer__col site-footer__col--right">
+          <div class="site-footer__social" role="group" aria-label="소셜 미디어">
+            <a href="#" aria-label="Facebook"><img src="/img/footer_facebook.svg" alt="" width="22" height="22"></a>
+            <a href="#" aria-label="Instagram"><img src="/img/footer_instagram.svg" alt="" width="22" height="22"></a>
+            <a href="#" aria-label="YouTube"><img src="/img/footer_youtube.svg" alt="" width="22" height="22"></a>
+          </div>
+
+          <ul class="site-footer__certifications" aria-label="인증 마크">
+            <li><img src="/img/footer_wa_web.png" alt="웹 접근성 품질인증" width="85" height="64"></li>
+            <li><img src="/img/footer_isms.png" alt="정보보호 관리체계 인증 ISMS" width="66" height="60"></li>
+          </ul>
+        </div>
       </div>
-      <div class="site-footer__bottom">
-        <address class="site-footer__address">
-          <p class="site-footer__campus">
-            <strong>서울캠퍼스</strong>
-            <span>06974 서울특별시 동작구 흑석로 84</span>
-            <span>TEL. 02-820-5114~6114</span>
-            <span>FAX. 02-812-5384</span>
-          </p>
-          <p class="site-footer__campus site-footer__campus--davinci">
-            <strong>다빈치캠퍼스</strong>
-            <span>17546 경기도 안성시 대덕면 서동대로 4726</span>
-            <span>TEL. 031-670-3114~4114</span>
-            <span>FAX. 02-812-5384</span>
-          </p>
-          <small>Copyright 2027 Chung-Ang University All Rights Reserved.</small>
-        </address>
-        <ul class="site-footer__certifications" aria-label="인증 마크">
-          <li><img src="/img/footer_wa_web.png" alt="웹 접근성 품질인증" width="85" height="64"></li>
-          <li><img src="/img/footer_isms.png" alt="정보보호 관리체계 인증 ISMS" width="66" height="60"></li>
-        </ul>
+
+      <div class="site-footer__copyright">
+        <small>Copyright 2027 Chung-Ang University All Rights Reserved.</small>
       </div>
     </div>
   </footer>
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-<script src="/public/js/main.js"></script>
+  <aside class="floating-menu" aria-label="빠른 메뉴">
+  <a class="floating-menu__emblem" href="#">
+    <img src="/img/campaign_emblem.png" alt="미래AX공학관 건립기금 참여안내">
+  </a>
+  <ul class="floating-menu__list">
+    <li>
+      <a href="#">
+        <img src="/img/icon_quick.png" alt="">
+        <span>빠른안내</span>
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <img src="/img/charli.png" alt="">
+        <span>챗봇찰리</span>
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <img src="/img/p_love.png" alt="">
+        <span>이모티콘</span>
+      </a>
+    </li>
+  </ul>
+</aside>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="/public/js/main.js"></script>
 </body>
 </html>
