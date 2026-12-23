@@ -1,0 +1,876 @@
+@charset "UTF-8";
+
+@import "base";
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1.6rem;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0 2rem;
+  color: $background-white;
+  background: $brand-navy;
+  border: 2px solid $background-white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: top 0.15s ease;
+
+  &:focus,
+  &:focus-visible {
+    top: 1.6rem;
+    outline: 3px solid $footer-link-highlight;
+    outline-offset: 2px;
+  }
+}
+
+// 공지사항 스트립
+.notice-strip {
+  min-height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+  color: $background-white;
+  background: $brand-navy;
+  font-size: 1.6rem;
+
+  &__label {
+    padding: 0.3rem 0.8rem;
+    border: 2px solid $background-white;
+    font: 700 1.3rem/1.5 $font-latin;
+    letter-spacing: 0.078rem;
+  }
+
+  &__close {
+    position: absolute;
+    right: max(calc((100vw - #{$content-width}) / 2), #{$side-gutter});
+    background:#102B50;
+    border: 0;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 2.2rem;
+      height: 2.2rem;
+      background-color: currentColor;
+      -webkit-mask-image: url("/img/close_icon.svg");
+      mask-image: url("/img/close_icon.svg");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .notice-strip {
+    min-height: 4.8rem;
+    font-size: 1.4rem;
+    padding:0 1.6rem;
+    align-items: center;
+    gap: 1.2rem;
+
+    &__label {
+      flex:none;
+      width: auto;
+      padding: 0.2rem 0.6rem;
+      font-size: 1.2rem;
+      border-width: 1px;
+    }
+
+    &__link {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__close {
+      position:relative;
+      right: unset;
+      font-size: 2rem;
+    }
+  }
+}
+
+// 공통 레이아웃 컨테이너
+.site-header {
+  position: relative;
+  z-index: 200;
+  background: $background-white;
+
+  &__inner,
+  .site-footer__inner {
+    width: 100%;
+    max-width: 144rem; // 1440px
+    margin-inline: auto;
+    padding: 0 min(80px, 5.6%);
+  }
+}
+
+// 딤드 처리 (site-nav 활성화 시)
+.site-nav__backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background: $nav-backdrop;
+
+  &.is-active {
+    display: block;
+  }
+}
+
+.site-nav {
+  position: relative;
+  padding:0 min(80px, 5.6%);
+  z-index: 210;
+  min-height: 8.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $background-white;
+  border-bottom: 1px solid $line-border;
+
+  &__logo {
+    flex: 0 0 19rem;
+    min-height: 4.8rem;
+    display: inline-flex;
+    align-items: center;
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__links{
+    flex:1;
+    max-width:660px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 3.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: 2.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+  }
+
+  &__links {
+    > li > a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 8.9rem;
+      color: $text-primary;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.05rem;
+      white-space: nowrap;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0.3rem;
+        background: $brand-blue;
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+      }
+
+      &:hover,
+      &:focus-visible,
+      &.is-active {
+        color: $brand-blue;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  &__tools {
+    gap: 0.4rem;
+
+    button {
+      min-width: 4.6rem;
+      min-height: 4.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 0;
+      background: transparent;
+      color: $text-primary;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+  }
+
+  &__mobile-trigger {
+    display: none;
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+    border: 0;
+    background: transparent;
+    color: $text-primary;
+  }
+
+  // PC 메가메뉴 패널
+  &__panel {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 205;
+    background: $background-white;
+    box-shadow: 0 1.2rem 3.2rem rgba(16, 43, 80, 0.14);
+
+    &.is-open {
+      display: block;
+    }
+
+    &-inner {
+      width: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 30rem minmax(0, 1fr);
+      min-height: 44rem;
+    }
+
+    &-aside {
+      padding: 4.8rem 4rem;
+      color: $background-white;
+      background: $brand-blue url("/img/bg_site-nav.png") no-repeat 100% 100%;
+      background-size: 100% auto;
+    }
+
+    &-title {
+      margin: 0;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.05rem;
+    }
+
+    &-body {
+      padding: 4.4rem 5.6rem 5.2rem;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    &-groups {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3.2rem 4rem;
+      align-items: start;
+    }
+
+    &-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 5.2rem;
+      border: 0;
+      border-top: 1px solid $line-border;
+      background: $background-gray;
+      color: $text-primary;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.05rem;
+      gap: 0.8rem;
+    }
+  }
+
+  &__depth2 {
+    margin: 0 0 1.2rem;
+    color: $text-primary;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.05rem;
+  }
+
+  &__depth3 {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: $text-secondary;
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.05rem;
+
+      &:hover,
+      &:focus-visible {
+        color: $brand-blue;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__close-icon {
+    display: inline-block;
+    width: 2.2rem;
+    height: 2.2rem;
+    background-color: currentColor;
+    -webkit-mask-image: url("/img/close_icon.svg");
+    mask-image: url("/img/close_icon.svg");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  // 모바일 전체 메뉴 드로어 (골격)
+  &__drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: $background-white;
+    flex-direction: column;
+
+    &.is-open {
+      display: flex;
+    }
+
+    &-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 6.4rem;
+      padding: 0 2rem;
+      border-bottom: 1px solid $line-border;
+    }
+
+    &-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 4.4rem;
+      padding: 0 0.8rem;
+      border: 0;
+      background: transparent;
+      color: $text-primary;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    &-tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid $line-border;
+
+      button {
+        min-height: 5.2rem;
+        border: 0;
+        background: $background-white;
+        color: $text-primary;
+        font-size: 1.5rem;
+        font-weight: 700;
+
+        + button {
+          border-left: 1px solid $line-border;
+        }
+      }
+    }
+
+    &-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+
+    &-tabs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background: $background-light-blue;
+      overflow-y: auto;
+
+      button {
+        width: 100%;
+        padding: 2rem 1.6rem;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        color: $text-primary;
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.05rem;
+
+        &.is-active {
+          color: $brand-blue;
+          background: $background-white;
+        }
+      }
+    }
+
+    &-body {
+      padding: 2.4rem 2rem;
+      overflow-y: auto;
+    }
+
+    &-section {
+      padding-bottom: 1.6rem;
+      margin-bottom: 1.6rem;
+      border-bottom: 1px solid $line-border;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    &-depth2 {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0 1rem;
+      border: 0;
+      background: transparent;
+      color: $text-primary;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.05rem;
+      text-align: left;
+    }
+
+    .site-nav__depth3.is-collapsed {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-nav {
+    min-height: 6.4rem;
+
+    &__links,
+    &__tools {
+      display: none;
+    }
+
+    &__mobile-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &__panel {
+      display: none !important;
+    }
+  }
+}
+
+// footer
+.site-footer {
+  min-height: 30.5rem;
+  padding: 4rem 0;
+  color: $text-on-navy;
+  background: $brand-navy;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  &__main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+
+    &--left {
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 3.2rem;
+    }
+
+    &--right {
+      flex: 0 0 auto;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3.2rem;
+    }
+  }
+
+  &__links {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem 2.8rem;
+    padding: 0.8rem 0 4rem;
+    color: $background-white;
+    font: 400 1.6rem/1.5 $font-kr;
+    white-space: nowrap;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    a:first-child {
+      color: $footer-link-highlight;
+      font-weight: 700;
+    }
+  }
+
+  &__address {
+    max-width: 70.6rem;
+    width: 100%;
+    color: $text-on-navy;
+    font: 400 1.5rem/2.4rem $font-latin;
+    font-style: normal;
+
+    .site-footer__campus {
+      display: grid;
+      grid-template-columns: 10.4rem 24.6rem 18.1rem 1fr;
+      align-items: center;
+      margin: 0 0 0.8rem;
+      white-space: nowrap;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .site-footer__campus span:first-of-type {
+      font-family: $font-kr;
+    }
+
+    .site-footer__campus--davinci span:first-of-type {
+      font-size: 1.4rem;
+      letter-spacing: -0.05rem;
+    }
+
+    strong {
+      color: $background-white;
+      font: 700 1.5rem/2.4rem $font-kr;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    a {
+      width: 4.6rem;
+      height: 4.8rem;
+      display: grid;
+      flex: 0 0 4.6rem;
+      place-items: center;
+    }
+
+    a:first-child {
+      width: 4.7rem;
+      flex-basis: 4.7rem;
+    }
+  }
+
+  &__certifications {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      width: 10.4rem;
+      height: 8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $brand-navy;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__copyright {
+    small {
+      display: block;
+      color: $text-on-navy;
+      font: 400 1.4rem/1.641rem $font-latin;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    min-height: auto;
+    padding: 4rem 0;
+
+    &__inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+    }
+
+    &__main,
+    &__col {
+      display: contents;
+    }
+
+    // 1. 링크 2열 + 가상선
+    &__links {
+      grid-column: 1 / -1;
+      order: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem 2.4rem;
+      padding: 0 0 3.2rem;
+      font-size: 1.6rem;
+      line-height: 1.4;
+      white-space: normal;
+    }
+
+    // 2. 주소
+    &__address {
+      grid-column: 1 / -1;
+      order: 2;
+      max-width: none;
+      padding-top: 3.2rem;
+      font-size: 1.5rem;
+      line-height: 1.6;
+
+      .site-footer__campus {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.6rem;
+        row-gap: 0.4rem;
+        margin: 0 0 2.4rem;
+        white-space: normal;
+
+        strong {
+          flex: 0 0 100%;
+          font-size: 1.6rem;
+          line-height: 1.5;
+        }
+
+        span:first-of-type {
+          flex: 0 0 100%;
+          font-size: 1.5rem;
+          letter-spacing: 0;
+        }
+
+        span {
+          font-size: 1.45rem;
+        }
+      }
+
+      .site-footer__campus--davinci {
+        margin-bottom: 0;
+
+        span:first-of-type {
+          font-size: 1.5rem;
+          letter-spacing: 0;
+        }
+      }
+    }
+
+    // 3. SNS(좌) + 인증마크(우) 같은 행 정렬
+    &__social {
+      grid-column: 1;
+      order: 3;
+      justify-self: start;
+      gap: 1.2rem;
+      margin-top: 1.6rem;
+
+      a {
+        width: 4rem;
+        height: 4rem;
+        flex: 0 0 4rem;
+      }
+    }
+
+    &__certifications {
+      grid-column: 2;
+      order: 3;
+      justify-self: end;
+      gap: 1.2rem;
+      margin-top: 1.6rem;
+
+      li {
+        width: auto;
+        height: auto;
+        background: transparent;
+      }
+
+      img {
+        height: 5.2rem;
+        width: auto;
+      }
+    }
+
+    // 4. 저작권 단독 행
+    &__copyright {
+      grid-column: 1 / -1;
+      order: 4;
+      margin-top: 1.6rem;
+
+      small {
+        font-size: 1.4rem;
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+// 우측 플로팅 메뉴
+.floating-menu {
+  position: fixed;
+  top: 50%;
+  right: 1.6rem;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+
+  &__emblem {
+    display: block;
+    width: 12rem;
+    height: 12rem;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid $line-border;
+
+    li {
+      background: $background-white;
+      padding: 1.2rem 0.8rem;
+      border-bottom:1px solid #DDE3EA;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      color: $text-primary;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.05rem;
+      text-align: center;
+      white-space: nowrap;
+
+      img {
+        display: block;
+        width: 4.8rem;
+        height: 4.8rem;
+        object-fit: contain;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $brand-blue;
+      }
+    }
+  }
+}
+@media (max-width: 768px) {
+  .floating-menu {
+    right: 0;
+    gap: 0;
+
+    &__emblem {
+      width: 8.8rem;
+      height: 8.8rem;
+    }
+
+    &__list {
+      padding: 0;
+
+      li {
+        padding: 0.8rem;
+      }
+
+      a {
+        font-size: 1.2rem;
+
+        img {
+          width: 3.6rem;
+          height: 3.6rem;
+        }
+      }
+    }
+  }
+}

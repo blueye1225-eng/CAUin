@@ -1,0 +1,60 @@
+@charset "UTF-8";
+
+$brand-navy: #102b50;
+$brand-blue: #005bac;
+$point-red: #e60012;
+$text-primary: #171b22;
+$text-secondary: #5c636e;
+$text-on-navy: #c9d8e8;
+$background-white: #fff;
+$background-gray: #f5f7fa;
+$background-light-blue: #eaf2f9;
+$nav-backdrop: rgba(10, 29, 56, 0.50);
+$line-border: #dde3ea;
+$line-muted: #b4bfcc;
+$footer-link-highlight: #8cc4f5;
+$font-kr: "Noto Sans KR", sans-serif;
+$font-latin: Roboto, sans-serif;
+$font-display: "DM Sans", sans-serif;
+$content-width: 128rem;
+$side-gutter: 8rem;
+
+html {
+  font-size: 62.5%; // 1rem = 10px
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  color: $text-primary;
+  background: $background-white;
+  font: 1.6rem/1.5 $font-kr;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid $brand-blue;
+  outline-offset: 2px;
+}
