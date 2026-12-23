@@ -5,6 +5,49 @@
     return num < 10 ? "0" + num : String(num);
   }
 
+  function initHeroVideo() {
+    var video = document.querySelector(".home-hero__visual video");
+    var visual = document.querySelector(".home-hero__visual");
+    var controls = document.querySelector(".home-hero__controls");
+    var toggle = document.querySelector(".js-hero-toggle");
+    var close = document.querySelector(".js-hero-close");
+    var title = document.getElementById("hero-title");
+
+    if (!video || !visual || !controls || !toggle || !close || !title) return;
+
+    function updateToggleLabel() {
+      var isPlaying = !video.paused;
+      toggle.setAttribute("aria-label", isPlaying ? "영상 일시 정지" : "영상 재생");
+      toggle.classList.toggle("is-playing", isPlaying);
+    }
+
+    video.addEventListener("play", updateToggleLabel);
+    video.addEventListener("pause", updateToggleLabel);
+
+    toggle.addEventListener("click", function () {
+      if (video.paused) {
+        var playResult = video.play();
+        if (playResult && typeof playResult.catch === "function") {
+          playResult.catch(function (error) {
+            console.error("홍보 영상 재생에 실패했습니다.", error);
+            updateToggleLabel();
+          });
+        }
+      } else {
+        video.pause();
+      }
+    });
+
+    close.addEventListener("click", function () {
+      video.pause();
+      visual.classList.add("is-hidden");
+      controls.classList.add("is-hidden");
+      title.focus();
+    });
+
+    updateToggleLabel();
+  }
+
   function initSectionSlider(options) {
     var $section = $(options.section);
     if (!$section.length) return null;
@@ -34,7 +77,11 @@
       if (!$indicators.length) return;
       var html = "";
       for (var i = 0; i < count; i++) {
-        html += "<li" + (i === 0 ? ' class="is-active"' : "") + "></li>";
+        html +=
+          "<li" + (i === 0 ? ' class="is-active"' : "") + ">" +
+          '<button type="button" aria-label="' + (i + 1) + '번 슬라이드로 이동"' +
+          (i === 0 ? ' aria-current="true"' : "") +
+          "></button></li>";
       }
       $indicators.html(html);
     }
@@ -47,11 +94,11 @@
       }
 
       if ($indicators.length) {
-        $indicators
-          .find("li")
-          .removeClass("is-active")
-          .eq(currentIndex)
-          .addClass("is-active");
+        var $indicatorItems = $indicators.find("li");
+        $indicatorItems.removeClass("is-active");
+        $indicatorItems.find("button").removeAttr("aria-current");
+        $indicatorItems.eq(currentIndex).addClass("is-active")
+          .find("button").attr("aria-current", "true");
       }
 
       if ($progressBar.length) {
@@ -152,8 +199,8 @@
       $slider.slick("slickNext");
     });
 
-    $indicators.off("click.sectionSlider").on("click.sectionSlider", "li", function () {
-      $slider.slick("slickGoTo", $(this).index());
+    $indicators.off("click.sectionSlider").on("click.sectionSlider", "button", function () {
+      $slider.slick("slickGoTo", $(this).closest("li").index());
     });
 
     $toggleBtn.off("click.sectionSlider").on("click.sectionSlider", function () {
@@ -539,6 +586,7 @@
 
 
   $(function () {
+    initHeroVideo();
     initNewsSection();
     initResearchSection();
     initTodaySection();

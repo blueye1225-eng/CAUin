@@ -48,10 +48,10 @@
           <video src="https://www.postech.ac.kr/_res/postech/kor/etc/40th%20ceremony_dark%20(2).mp4" autoplay="" muted="" data-random-loop="" aria-hidden="true" role="presentation" playsinline=""></video>
         </div>
 
-        <h1 class="home-hero__title" id="hero-title">Open Your<br>Future.</h1>
+        <h1 class="home-hero__title" id="hero-title" tabindex="-1">Open Your<br>Future.</h1>
 
         <div class="home-hero__controls" role="group" aria-label="홍보 영상 제어">
-          <button type="button" class="carousel__btn carousel__btn--toggle js-hero-toggle" aria-label="영상 일시 정지" aria-pressed="false"></button>
+          <button type="button" class="carousel__btn carousel__btn--toggle js-hero-toggle" aria-label="영상 일시 정지"></button>
           <button type="button" class="home-hero__close js-hero-close" aria-label="동영상 닫기">
             <span>동영상 닫기</span>
           </button>
@@ -63,7 +63,7 @@
       <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="news-title">CAU News</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+          <a class="more-link" href="#" aria-label="CAU News 더 보기">More <span aria-hidden="true"></span></a>
         </header>
 
         <div class="home-news__content">
@@ -131,11 +131,11 @@
 
           <div class="carousel" role="group" aria-label="CAU News 슬라이드">
             <div class="carousel__pagination">
-              <ul class="carousel__indicators" aria-hidden="true">
-                <li class="is-active"></li>
-                <li></li>
-                <li></li>
-                <li></li>
+              <ul class="carousel__indicators" aria-label="CAU News 슬라이드 선택">
+                <li class="is-active"><button type="button" aria-label="1번 슬라이드로 이동" aria-current="true"></button></li>
+                <li><button type="button" aria-label="2번 슬라이드로 이동"></button></li>
+                <li><button type="button" aria-label="3번 슬라이드로 이동"></button></li>
+                <li><button type="button" aria-label="4번 슬라이드로 이동"></button></li>
               </ul>
               <div class="carousel__status"><span>01</span> / 04</div>
             </div>
@@ -149,12 +149,12 @@
       </div>
     </section>
 
-    <section class="home-notice" aria-label="공지 및 학사일정">
-      <div class="home-notice__panel">
+    <div class="home-notice">
+      <section class="home-notice__panel" aria-labelledby="notice-title">
         <div class="home-section__inner">
           <header class="home-section__heading">
-            <h2>Notice</h2>
-            <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+            <h2 id="notice-title">Notice</h2>
+            <a class="more-link" href="#" aria-label="공지사항 더 보기">More <span aria-hidden="true"></span></a>
           </header>
 
           <ul class="notice-list">
@@ -220,13 +220,13 @@
             </li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      <div class="calendar-panel" aria-labelledby="calendar-title">
+      <section class="calendar-panel" aria-labelledby="calendar-title">
         <div class="home-section__inner">
           <header class="home-section__heading">
             <h2 id="calendar-title">Calendar</h2>
-            <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+            <a class="more-link" href="#" aria-label="학사일정 더 보기">More <span aria-hidden="true"></span></a>
           </header>
 
           <div class="calendar-panel__content">
@@ -297,14 +297,14 @@
             </ol>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="home-research home-section" aria-labelledby="research-title">
       <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="research-title">Research</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+          <a class="more-link" href="#" aria-label="Research 더 보기">More <span aria-hidden="true"></span></a>
         </header>
 
         <div class="home-research__content">
@@ -340,25 +340,25 @@
               <article class="home-research__story-slide">
                 <h3>에너지시스템공학부 문장혁 교수 연구팀, 상온 저가압 전고체전지 구동 기술 개발</h3>
                 <p>에너지시스템공학부 문장혁 교수와 한국기초과학지원연구원(KBSI) 이영주 박사가 참여한 공동연구팀이 상온과 낮은 외부 압력에서 안정적으로 작동하는 전고체 리튬금속전지 기술을 개발했다.</p>
-                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a href="#" aria-label="전고체전지 기술 연구성과 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
               </article>
 
               <article class="home-research__story-slide">
                 <h3>류홍제 교수, 세계 최고 권위‘Proceedings of the IEEE’ 초청논문 게재</h3>
                 <p>전력전자 기술을 접목한 차세대 고전압 펄스 발생(Pulsed Power)분야의 연구 역량을 인정받아 초청 논문(Invited Paper)을 게재했다.</p>
-                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a href="#" aria-label="전력전자 초청논문 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
               </article>
 
               <article class="home-research__story-slide">
                 <h3>약학대학 김은영 교수팀,국제공동연구로 FDA 소아신약개발·허가 유형별 규제성과 규명</h3>
                 <p>미국 FDA의 소아 가속승인 의약품을 개발·허가 양상에 따라 세 가지유형으로 분류하고, 유형별 임상 근거와 정식승인 전환의 차이를규명하였다.</p>
-                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a href="#" aria-label="FDA 소아신약 규제성과 연구 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
               </article>
 
               <article class="home-research__story-slide">
                 <h3>최종훈 교수 연구팀, 당쇄 표적금나노막대 탑재한 광열면역치료가능성 제시</h3>
                 <p>융합공학부 최종훈 교수 연구팀이 한양대학교 ERICA 양철수 교수연구팀과 함께 당쇄를 표적으로 하는 금나노막대 나노플랫폼을개발했다.</p>
-                <a href="#">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a href="#" aria-label="광열면역치료 연구 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
               </article>
             </div>
           </div>
@@ -366,7 +366,7 @@
           <!-- 캐러셀 컨트롤 (PC에서는 스토리 칼럼 하단에 배치, 모바일에서는 맨 아래로 배치) -->
           <div class="carousel" role="group" aria-label="연구성과 슬라이드">
             <div class="carousel__pagination">
-              <ul class="carousel__indicators" aria-hidden="true"></ul>
+              <ul class="carousel__indicators" aria-label="연구성과 슬라이드 선택"></ul>
               <div class="carousel__status"><span>01</span> / 01</div>
             </div>
             <div class="carousel__controls">
@@ -385,7 +385,7 @@
       <div class="home-section__inner">
         <header class="home-section__heading">
           <h2 id="today-title">CAU Today</h2>
-          <a class="more-link" href="#">More <span aria-hidden="true"></span></a>
+          <a class="more-link" href="#" aria-label="CAU Today 더 보기">More <span aria-hidden="true"></span></a>
         </header>
 
         <div class="today-slider">
@@ -625,7 +625,7 @@
 
         <div class="carousel" role="group" aria-label="Service 슬라이드">
           <div class="carousel__pagination">
-            <ul class="carousel__indicators" aria-hidden="true"></ul>
+            <ul class="carousel__indicators" aria-label="서비스 슬라이드 선택"></ul>
             <div class="carousel__status"><span>01</span> / 09</div>
           </div>
           <div class="carousel__controls">
